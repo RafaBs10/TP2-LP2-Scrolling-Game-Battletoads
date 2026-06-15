@@ -1,14 +1,15 @@
 package com.principal.game;
-
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.principal.game.Entidades.Jogador;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture mapa;
+    private Jogador jogador;
 
     private OrthographicCamera camera;
 
@@ -18,22 +19,29 @@ public class BattleToads extends ApplicationAdapter {
 
         mapa = new Texture("mapa.png");
 
+               jogador = new Jogador(100, 100);
+
+
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
     }
 
     @Override
     public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
+    ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-        camera.update();
-        batch.setProjectionMatrix(camera.combined);
+    jogador.atualizarTela();
 
-        batch.begin();
+    camera.update();
+    batch.setProjectionMatrix(camera.combined);
 
-        batch.draw(mapa, 0, 0, 800, 480);
+    batch.begin();
 
-        batch.end();
+    batch.draw(mapa, 0, 0, 800, 480);
+
+    jogador.desenharNaTela(batch);
+
+    batch.end();
     }
 
     @Override

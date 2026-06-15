@@ -1,13 +1,50 @@
 package com.principal.game.Entidades;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 
 public abstract class Entidade {
-    private float posicaoX;
-    private float posivaoy;
-    private SpriteBatch sprite;
-    private int vida;
+    protected float posicaoX;
+    protected float posivaoy;
 
+    private float altura;
+    private float largura;
+    private Rectangle hitbox;
+
+
+    protected TextureRegion textura;
+    public Entidade(float posicaoX, float posivaoy, float altura, float largura, TextureRegion textura) {
+        this.posicaoX = posicaoX;
+        this.posivaoy = posivaoy;
+        this.altura = altura;
+        this.largura = largura;
+        this.textura = textura;
+
+        hitbox = new Rectangle(posicaoX, posivaoy, largura, altura);
+    }
+    public float getAltura() {
+        return altura;
+    }
+    public void setAltura(float altura) {
+        this.altura = altura;
+    }
+    public float getLargura() {
+        return largura;
+    }
+    public void setLargura(float largura) {
+        this.largura = largura;
+    }
+    public TextureRegion getTextura() {
+        return textura;
+    }
+    public void setTextura(TextureRegion textura) {
+        this.textura = textura;
+    }
+
+    public void atthitbox(){
+        hitbox.setPosition(posicaoX,posivaoy);
+    }
 
     public float getPosicaoX() {
         return posicaoX;
@@ -21,24 +58,20 @@ public abstract class Entidade {
     public void setPosivaoy(float posivaoy) {
         this.posivaoy = posivaoy;
     }
-    public SpriteBatch getSprite() {
-        return sprite;
-    }
-    public void setSprite(SpriteBatch sprite) {
-        this.sprite = sprite;
-    }
-    public Entidade(float posicaoX, float posivaoy, SpriteBatch sprite) {
-        this.posicaoX = posicaoX;
-        this.posivaoy = posivaoy;
-        this.sprite = sprite;
-    }
 
-    public void moverX(){
-        posicaoX+=10;
-    }
 
-        public void movery(){
-        posicaoX+=10;
+
+    
+
+    
+    public abstract void atualizarTela(); //e eo que vai pegar os inputs do usuario e de acordo com isso vai mudar o estado do persoangem
+
+    public  abstract void desenharNaTela(SpriteBatch sprite);   //vai desenhar na tela de acordo com o estado do jogo
+    public Rectangle getHitbox() {
+        return hitbox;
+    }
+    public void setHitbox(Rectangle hitbox) {
+        this.hitbox = hitbox;
     }
 
 
