@@ -1,6 +1,4 @@
-package com.principal.game.entidades;
-
-
+package com.principal.game.Entidades;
 
 public enum EstadoEntidade {
     NEUTRO,
@@ -9,7 +7,6 @@ public enum EstadoEntidade {
     ATACANDO,
     LEVANDO_DANO,
     MORTO,
-    PERSEGUINDOJOGADOR, //estados exclusivos para os inimigos
-    PATRULHANDOMAPA,    //estados exclusivos para os inimigos
+    PERSEGUINDOJOGADOR, // estados exclusivos para os inimigos
+    PATRULHANDOMAPA, // estados exclusivos para os inimigos
 }
-

@@ -1,0 +1,32 @@
+package com.principal.game.Entidades;
+
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+public abstract class Inimigo extends Entidade {
+    private int vida;
+    private int pontosPorDerrota;
+
+    public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
+            int pontosPorDerrota) {
+        super(posicaoX, posicaoY, altura, largura, textura);
+        this.vida = vida;
+        this.pontosPorDerrota = pontosPorDerrota;
+    }
+
+    public void levarDano(int quantidade) {
+        vida = vida - quantidade;
+        if (vida <= 0) {
+            vida = 0;
+            this.setEstado(EstadoEntidade.MORTO);
+        }
+    }
+
+    public int getVida() {
+        return vida;
+    }
+
+    // comendo uma pipoquinha com ropa de dormir assintindo a novela a novela
+    public int getPontosPorDerrota() {
+        return pontosPorDerrota;
+    }
+}

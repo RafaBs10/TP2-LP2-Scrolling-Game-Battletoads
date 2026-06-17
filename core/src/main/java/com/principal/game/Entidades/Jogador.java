@@ -1,4 +1,5 @@
-package com.principal.game.entidades;
+package com.principal.game.Entidades;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -65,11 +66,11 @@ public class Jogador extends Entidade {
         return pontos;
     }
 
-public Jogador(float posicaoX, float posicaoY) {
-    super(posicaoX, posicaoY, 40, 20, new TextureRegion(new Texture("ToadNeutro.png")));
-    this.vidaJogador = 100;
-    this.pontos = 0;
-    this.estaNoChao = true;
+    public Jogador(float posicaoX, float posicaoY) {
+        super(posicaoX, posicaoY, 40, 20, new TextureRegion(new Texture("ToadNeutro.png")));
+        this.vidaJogador = 100;
+        this.pontos = 0;
+        this.estaNoChao = true;
 
-}
+    }
 }

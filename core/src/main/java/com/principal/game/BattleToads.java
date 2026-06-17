@@ -1,11 +1,12 @@
 package com.principal.game;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.principal.game.entidades.Jogador;
+import com.principal.game.Entidades.Jogador;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -20,8 +21,7 @@ public class BattleToads extends ApplicationAdapter {
 
         mapa = new Texture("mapa.png");
 
-               jogador = new Jogador(100, 100);
-
+        jogador = new Jogador(100, 100);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
@@ -29,20 +29,20 @@ public class BattleToads extends ApplicationAdapter {
 
     @Override
     public void render() {
-    ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
+        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-    jogador.atualizar(Gdx.graphics.getDeltaTime());
+        jogador.atualizar(Gdx.graphics.getDeltaTime());
 
-    camera.update();
-    batch.setProjectionMatrix(camera.combined);
+        camera.update();
+        batch.setProjectionMatrix(camera.combined);
 
-    batch.begin();
+        batch.begin();
 
-    batch.draw(mapa, 0, 0, 800, 480);
+        batch.draw(mapa, 0, 0, 800, 480);
 
-    jogador.desenhar(batch);
+        jogador.desenhar(batch);
 
-    batch.end();
+        batch.end();
     }
 
     @Override
