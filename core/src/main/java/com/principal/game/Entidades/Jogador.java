@@ -1,5 +1,4 @@
-package com.principal.game.Entidades;
-
+package com.principal.game.entidades;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -17,48 +16,60 @@ public class Jogador extends Entidade {
 
     private boolean estaAtacando;
     private boolean estaLevandoDano;
+    private static final float VELOCIDADE = 200f;
 
     @Override
-    public void atualizarTela() {
+    public void atualizar(float deltaTime) {
 
-        PegarInput();
+        pegarInput(deltaTime);
 
-        if (posicaoX < 0) {
-            posicaoX = 0;
-        }
-
-        if (posivaoy + getLargura() > 800) {
-            posivaoy = 400 - getAltura();
+        if (getPosicaoX() < 0) {
+            setPosicaoX(0);
         }
     }
 
     @Override
-    public void desenharNaTela(SpriteBatch sprite) {
-        sprite.draw(textura,posicaoX,posivaoy,getLargura(),getAltura());
+    public void desenhar(SpriteBatch batch) {
+        batch.draw(getTextura(), getPosicaoX(), getPosicaoY(), getLargura(), getAltura());
     }
 
-    public void PegarInput() {
+    @Override
+    public void aoColidir(Entidade outra) {
+        // sera implementado quando levarDano estiver integrado com Inimigo
+    }
+
+    public void pegarInput(float deltaTime) {
         if (Gdx.input.isKeyPressed(Keys.A)) {
-            posicaoX -= 4;
-        } else if (Gdx.input.isKeyPressed(Keys.D)) {
-            posicaoX += 4;
-        } else if (Gdx.input.isKeyPressed(Keys.W)) {
-            posivaoy += 4;
-        } else if (Gdx.input.isKeyPressed(Keys.S)) {
-            posivaoy -= 4;
-        } else {
+            setPosicaoX(getPosicaoX() - VELOCIDADE * deltaTime);
         }
-
-        atthitbox();
-
+        if (Gdx.input.isKeyPressed(Keys.D)) {
+            setPosicaoX(getPosicaoX() + VELOCIDADE * deltaTime);
+        }
+        if (Gdx.input.isKeyPressed(Keys.W)) {
+            setPosicaoY(getPosicaoY() + VELOCIDADE * deltaTime);
+        }
+        if (Gdx.input.isKeyPressed(Keys.S)) {
+            setPosicaoY(getPosicaoY() - VELOCIDADE * deltaTime);
+        }
     }
 
-    public Jogador(float posicaoX, float posivaoy) {
-        super(posicaoX, posivaoy, 40, 20, new TextureRegion(new Texture("ToadNeutro.png")));
-        this.vidaJogador = 100;
-        this.pontos = 0;
-        this.estaNoChao = true;
-
+    public void levarDano(int dano) {
+        this.vidaJogador -= dano;
     }
 
+    public int getVida() {
+        return vidaJogador;
+    }
+
+    public int getPontuacao() {
+        return pontos;
+    }
+
+public Jogador(float posicaoX, float posicaoY) {
+    super(posicaoX, posicaoY, 40f, 20f, new TextureRegion(new Texture("ToadNeutro.png")));
+    this.vidaJogador = 100;
+    this.pontos = 0;
+    this.estaNoChao = true;
+
+}
 }

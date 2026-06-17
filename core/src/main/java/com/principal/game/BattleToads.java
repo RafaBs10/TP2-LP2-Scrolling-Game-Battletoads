@@ -1,10 +1,11 @@
 package com.principal.game;
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.principal.game.Entidades.Jogador;
+import com.principal.game.entidades.Jogador;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -30,7 +31,7 @@ public class BattleToads extends ApplicationAdapter {
     public void render() {
     ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-    jogador.atualizarTela();
+    jogador.atualizar(Gdx.graphics.getDeltaTime());
 
     camera.update();
     batch.setProjectionMatrix(camera.combined);
@@ -39,7 +40,7 @@ public class BattleToads extends ApplicationAdapter {
 
     batch.draw(mapa, 0, 0, 800, 480);
 
-    jogador.desenharNaTela(batch);
+    jogador.desenhar(batch);
 
     batch.end();
     }
