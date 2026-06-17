@@ -16,7 +16,7 @@ public class Jogador extends Entidade {
 
     private boolean estaAtacando;
     private boolean estaLevandoDano;
-    private static final float VELOCIDADE = 200f;
+    private static final float VELOCIDADE = 30f;
 
     @Override
     public void atualizar(float deltaTime) {
@@ -66,7 +66,7 @@ public class Jogador extends Entidade {
     }
 
 public Jogador(float posicaoX, float posicaoY) {
-    super(posicaoX, posicaoY, 40f, 20f, new TextureRegion(new Texture("ToadNeutro.png")));
+    super(posicaoX, posicaoY, 40, 20, new TextureRegion(new Texture("ToadNeutro.png")));
     this.vidaJogador = 100;
     this.pontos = 0;
     this.estaNoChao = true;
