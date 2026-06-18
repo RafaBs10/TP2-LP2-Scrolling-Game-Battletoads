@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.principal.game.Entidades.Jogador;
+import com.principal.game.entidades.Jogador;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;

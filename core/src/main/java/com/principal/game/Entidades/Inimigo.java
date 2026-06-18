@@ -1,4 +1,4 @@
-package com.principal.game.Entidades;
+package com.principal.game.entidades;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 

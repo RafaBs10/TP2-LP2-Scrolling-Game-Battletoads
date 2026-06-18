@@ -1,4 +1,4 @@
-package com.principal.game.Entidades;
+package com.principal.game.entidades;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -52,7 +52,7 @@ public abstract class Entidade {
         this.textura = textura;
     }
 
-    private void atualizarHitbox() {
+    public void atualizarHitbox() {
         hitbox.set(posicaoX, posicaoY, largura, altura);
     }
 
