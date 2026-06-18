@@ -3,7 +3,7 @@ package com.principal.game.entidades;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
-public class Toad extends Inimigo {
+public class Ratao extends Inimigo {
 
     private float velocidadeX;
     private float velocidadePerseguicao;
@@ -15,7 +15,7 @@ public class Toad extends Inimigo {
         this.alvo = alvo;
     }
 
-    public Toad(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
+    public Ratao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
         super(posicaoX, posicaoY, altura, largura, textura, 3, 50);
         setEstado(EstadoEntidade.PATRULHANDOMAPA);
         this.velocidadeX = 100f; // Velocidade base de patrulha
@@ -36,8 +36,19 @@ public class Toad extends Inimigo {
                 break;
 
             case PERSEGUINDOJOGADOR:
-                float posicaoPerseguicao = getPosicaoX() + (this.velocidadePerseguicao * deltaTime);
-                setPosicaoX(posicaoPerseguicao);
+                if (alvo != null) {
+                    float diferenca = alvo.getPosicaoX() - getPosicaoX();
+                    if (Math.abs(diferenca) < velocidadePerseguicao * deltaTime) {
+                        setPosicaoX(alvo.getPosicaoX());
+                    } else {
+                        // pesquisei e uma maneira para descobrir se é para andar para direita ou
+                        // esquerda é utilizando o signum, que faz com q retorne +1 se for positivo e -1
+                        // se for negativo.
+                        float direcao = Math.signum(diferenca);
+                        float novissimaPosicaoX = getPosicaoX() + (direcao * velocidadePerseguicao * deltaTime);
+                        setPosicaoX(novissimaPosicaoX);
+                    }
+                }
                 break;
 
             default:
@@ -52,11 +63,6 @@ public class Toad extends Inimigo {
 
     @Override
     public void aoColidir(Entidade outraEntidade) {
-        if (outraEntidade instanceof Parede) {
-            this.velocidadeX = this.velocidadeX * -1;
-            this.velocidadePerseguicao = this.velocidadePerseguicao * -1; // Inverte o sentido da perseguição também
-        }
-
         if (outraEntidade instanceof Jogador) {
             Jogador jogadorAtingido = (Jogador) outraEntidade;
             jogadorAtingido.levarDano(1);

@@ -1,5 +1,6 @@
 package com.principal.game.entidades;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public abstract class Inimigo extends Entidade {
@@ -8,7 +9,7 @@ public abstract class Inimigo extends Entidade {
 
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
             int pontosPorDerrota) {
-        super(posicaoX, posicaoY, altura, largura, textura);
+        super(posicaoX, posicaoY, 40, 20, new TextureRegion(new Texture("ToadNeutro.png")));
         this.vida = vida;
         this.pontosPorDerrota = pontosPorDerrota;
     }
