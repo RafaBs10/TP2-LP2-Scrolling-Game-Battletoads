@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.principal.game.entidades.EstadoEntidade;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
 
@@ -14,43 +15,66 @@ public class BattleToads extends ApplicationAdapter {
     private Texture mapa;
     private Jogador jogador;
     private Ratao inimigo;
+    private boolean jogadorMorreu;
 
     private OrthographicCamera camera;
+
+    private static final float LARGURA_MAPA = 3000f;
+    private static final float ALTURA_MAPA = 720f;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
 
-        mapa = new Texture("mapa.png");
+        mapa = new Texture("mapa.jpg");
 
-        jogador = new Jogador(100, 100);
+        jogador = new Jogador(0, 96, 50, 80);
 
-        inimigo = new Ratao(200, 200, 0, 0, null);
+        inimigo = new Ratao(200, 96, 0, 0, null);
         inimigo.definirAlvo(jogador);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
+        camera.zoom = 0.5f;
     }
 
-    @Override
-    public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
+  @Override
+public void render() {
+    ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-        jogador.atualizar(Gdx.graphics.getDeltaTime());
-        inimigo.atualizar(Gdx.graphics.getDeltaTime());
+    
 
-        camera.update();
-        batch.setProjectionMatrix(camera.combined);
-
-        batch.begin();
-
-        batch.draw(mapa, 0, 0, 800, 480);
-
-        jogador.desenhar(batch);
-        inimigo.desenhar(batch);
-
-        batch.end();
+    if(!jogador.jogadorMorreu()){
+    jogador.atualizar(Gdx.graphics.getDeltaTime());
+    inimigo.atualizar(Gdx.graphics.getDeltaTime());
     }
+
+
+    camera.zoom = 1f;
+    
+    float larguraVisivel = camera.viewportWidth * camera.zoom; //ve quantos pixels do mundo a câmera está mostrando na horizontal, considerando o zoom
+    float metadeLarguraVisivel = larguraVisivel / 2f;
+
+
+    float alvoX = jogador.getPosicaoX() + jogador.getLargura() / 2;
+    float novaPosX = Math.max(alvoX, metadeLarguraVisivel);
+    
+    novaPosX = Math.min(novaPosX, LARGURA_MAPA - metadeLarguraVisivel); // impede a câmera de passar da borda direita do mapa 
+
+    camera.position.set(novaPosX, 240, 0);
+   
+    camera.update();  // recalcula a matriz da câmera com a nova zoom definidos acima
+
+    batch.setProjectionMatrix(camera.combined);
+
+    batch.begin();
+    batch.draw(mapa, 0, 0, LARGURA_MAPA, ALTURA_MAPA);
+
+    jogador.desenhar(batch);
+    inimigo.desenhar(batch);
+
+    batch.end();
+}
 
     @Override
     public void dispose() {
