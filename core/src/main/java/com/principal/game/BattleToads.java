@@ -11,6 +11,7 @@ import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
 import com.principal.game.visual.Hud;
 import com.principal.game.visual.MenuPrincipal;
+import com.principal.game.visual.TelaGameOver;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -20,7 +21,9 @@ public class BattleToads extends ApplicationAdapter {
     private boolean jogadorMorreu;
     private Hud hud;
     private MenuPrincipal menu;
+    private TelaGameOver telaover;
     private boolean naTelaDeMenu = true;
+    private boolean naTelaGameOver = false;
 
     private OrthographicCamera camera;
 
@@ -37,6 +40,7 @@ public class BattleToads extends ApplicationAdapter {
 
         hud = new Hud(jogador);
         menu = new MenuPrincipal();
+        telaover = new TelaGameOver();
 
         inimigo = new Ratao(200, 96, 0, 0, null);
         inimigo.definirAlvo(jogador);
@@ -50,16 +54,35 @@ public class BattleToads extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-        // verifica se a tela de menu e true, no momento q clicam no teclado ela deixa de ser true e entra no else, assim iniciando o jogo
+        // verifica se a tela de menu e true, no momento q clicam no teclado ela deixa
+        // de ser true e entra no else, assim iniciando o jogo
         if (naTelaDeMenu == true) {
             batch.begin();
             menu.desenhar(batch);
             batch.end();
 
             if (menu.deveIniciarJogo()) {
-                naTelaDeMenu = false; 
+                naTelaDeMenu = false;
             }
+        } else if (naTelaGameOver == true) {
+
+            batch.begin();
+            telaover.desenhar(batch);
+            batch.end();
+
+            if (telaover.deveReiniciar()) {
+                jogador = new Jogador(0, 96, 50, 80);
+                naTelaGameOver = false;
+                naTelaDeMenu = true;
+            }
+
         } else {
+
+            //usando o k para testar a tela de over
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.K)) {
+                naTelaGameOver = true;
+            }
+
             if (!jogador.jogadorMorreu()) {
                 jogador.atualizar(Gdx.graphics.getDeltaTime());
                 inimigo.atualizar(Gdx.graphics.getDeltaTime());
@@ -101,5 +124,6 @@ public class BattleToads extends ApplicationAdapter {
         mapa.dispose();
         hud.dipose();
         menu.dispose();
+        telaover.dispose();
     }
 }
