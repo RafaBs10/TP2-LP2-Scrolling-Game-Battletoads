@@ -12,6 +12,7 @@ import com.principal.game.entidades.Ratao;
 import com.principal.game.visual.Hud;
 import com.principal.game.visual.MenuPrincipal;
 import com.principal.game.visual.TelaGameOver;
+import com.principal.game.visual.TelaVitoria;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -22,8 +23,10 @@ public class BattleToads extends ApplicationAdapter {
     private Hud hud;
     private MenuPrincipal menu;
     private TelaGameOver telaover;
+    private TelaVitoria telavitoria;
     private boolean naTelaDeMenu = true;
     private boolean naTelaGameOver = false;
+    private boolean naTelaVitoria = false;
 
     private OrthographicCamera camera;
 
@@ -41,6 +44,7 @@ public class BattleToads extends ApplicationAdapter {
         hud = new Hud(jogador);
         menu = new MenuPrincipal();
         telaover = new TelaGameOver();
+        telavitoria = new TelaVitoria();
 
         inimigo = new Ratao(200, 96, 0, 0, null);
         inimigo.definirAlvo(jogador);
@@ -48,6 +52,9 @@ public class BattleToads extends ApplicationAdapter {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
         camera.zoom = 0.5f;
+
+        //sempre inicia jogo zerado
+        reiniciarJogo();
     }
 
     @Override
@@ -64,23 +71,38 @@ public class BattleToads extends ApplicationAdapter {
             if (menu.deveIniciarJogo()) {
                 naTelaDeMenu = false;
             }
-        } else if (naTelaGameOver == true) {
+        } else if (jogador.getEstado() == EstadoEntidade.MORTO) {
 
             batch.begin();
             telaover.desenhar(batch);
             batch.end();
 
             if (telaover.deveReiniciar()) {
-                jogador = new Jogador(0, 96, 50, 80);
+                reiniciarJogo();
                 naTelaGameOver = false;
+                naTelaDeMenu = true;
+            }
+
+        } else if (naTelaVitoria == true) {
+            batch.begin();
+            telavitoria.desenhar(batch);
+            batch.end();
+
+            if (telavitoria.deveVoltarAoMenu()) {
+                reiniciarJogo();
+                naTelaVitoria = false;
                 naTelaDeMenu = true;
             }
 
         } else {
 
-            //usando o k para testar a tela de over
+            // usando o k para testar a tela de over
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.K)) {
                 naTelaGameOver = true;
+            }
+
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.V)) {
+                naTelaVitoria = true;
             }
 
             if (!jogador.jogadorMorreu()) {
@@ -117,13 +139,30 @@ public class BattleToads extends ApplicationAdapter {
         }
 
     }
+    //metodo pra reiniciar o jogo direito, se nao vai ficar com os mesmos stats 
+    public void reiniciarJogo() {
+    jogador = new Jogador(0, 96, 50, 80);
+    
+
+    //reinicia inimigo pra nao ficar no mesmo lugar q ele tava quando o player,ganhou o perdeu o jogo
+    inimigo = new Ratao(200, 96, 0, 0, null);
+    inimigo.definirAlvo(jogador);
+
+    hud = new Hud(jogador);
+
+    //reseta a camera
+    camera.zoom = 0.5f;
+    camera.position.set(400, 240, 0);
+    camera.update();
+}
 
     @Override
     public void dispose() {
         batch.dispose();
         mapa.dispose();
-        hud.dipose();
+        hud.dispose();
         menu.dispose();
         telaover.dispose();
+        telavitoria.dispose();
     }
 }
