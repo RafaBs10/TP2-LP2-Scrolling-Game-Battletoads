@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.principal.game.entidades.EstadoEntidade;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
+import com.principal.game.visual.Hud;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -16,6 +17,7 @@ public class BattleToads extends ApplicationAdapter {
     private Jogador jogador;
     private Ratao inimigo;
     private boolean jogadorMorreu;
+    private Hud hud; 
 
     private OrthographicCamera camera;
 
@@ -30,6 +32,8 @@ public class BattleToads extends ApplicationAdapter {
 
         jogador = new Jogador(0, 96, 50, 80);
 
+        hud = new Hud(jogador);
+
         inimigo = new Ratao(200, 96, 0, 0, null);
         inimigo.definirAlvo(jogador);
 
@@ -43,12 +47,12 @@ public void render() {
     ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
     
+   
 
     if(!jogador.jogadorMorreu()){
     jogador.atualizar(Gdx.graphics.getDeltaTime());
     inimigo.atualizar(Gdx.graphics.getDeltaTime());
     }
-
 
     camera.zoom = 1f;
     
@@ -72,6 +76,7 @@ public void render() {
 
     jogador.desenhar(batch);
     inimigo.desenhar(batch);
+    hud.desenhar(batch);
 
     batch.end();
 }
@@ -80,5 +85,6 @@ public void render() {
     public void dispose() {
         batch.dispose();
         mapa.dispose();
+        hud.dipose();
     }
 }
