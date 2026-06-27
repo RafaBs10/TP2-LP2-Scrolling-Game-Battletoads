@@ -31,15 +31,14 @@ public class Hud {
     //ajusta as parada para ficar alinhada com a camera
     batch.setProjectionMatrix(cameraexclusiva.combined);
 
-    int vida = player.getVida(); 
-    int pontos = player.getPontuacao(); 
 
-    carimbahud.draw(batch, "Vida: " + vida, 20, 460);       
-    carimbahud.draw(batch, "Pontos: " + pontos, 20, 430);   
+    
+    carimbahud.draw(batch, "Vida: "  + player.getVida() ,20, 460);       
+    carimbahud.draw(batch, "Pontos: " + player.getPontuacao() , 20, 430);   
 }
     
 
-public void dipose(){
+public void dispose(){
     carimbahud.dispose();
 }
     
