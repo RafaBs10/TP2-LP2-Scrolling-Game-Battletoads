@@ -56,18 +56,20 @@ public class FaseDois extends Fase {
 
     @Override
     public void desenhar(SpriteBatch batch) {
-        if (mostrandoVitoria) {
+        if (mostrandoVitoria == true) {
             telaVitoria.desenhar(batch);
         }
     }
 
     public void renderizarMapa(com.badlogic.gdx.math.Matrix4 projecao) {
-        if (!mostrandoVitoria){
-            
-        mapaRenderer.setView(projecao, 0, 0, 70 * 64 * ESCALA_MAPA, 15 * 64 * ESCALA_MAPA);
-        mapaRenderer.render();
+        if (!mostrandoVitoria) {
+            mapaRenderer.setView(projecao, 0, 0, LARGURA_MAPA, ALTURA_MAPA);
+            mapaRenderer.render();
         }
+    }
 
+    public TiledMapTileLayer getCamadaTiles() {
+        return camadaTiles;
     }
 
     public boolean isMostrandoVitoria() {

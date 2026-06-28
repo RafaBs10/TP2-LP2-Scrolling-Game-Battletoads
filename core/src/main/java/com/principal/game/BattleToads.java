@@ -40,8 +40,9 @@ public class BattleToads extends ApplicationAdapter {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        Entidades = new ArrayList<>();
-        Gerenciador = new VerificadorColisao();
+        entidades = new ArrayList<>();
+        gerenciadorColisao
+         = new VerificadorColisao();
         //mapa = new Texture("mapa.jpg");
 
         jogador = new Jogador(0, 96, 50, 80);
