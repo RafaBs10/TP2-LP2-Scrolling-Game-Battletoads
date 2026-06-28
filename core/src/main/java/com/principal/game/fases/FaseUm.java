@@ -57,6 +57,8 @@ public class FaseUm extends Fase {
 
     @Override
     public void atualizar(float deltaTime) {
+        // verifica a transicao, se o cara aperta enter vai pra proxima se nao ele volta
+        // pro menu
         if (mostrandoTransicao) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
                 irParaFaseDois = true;
@@ -97,6 +99,8 @@ public float getPlayerSpawnY() {
     @Override
     public void desenhar(SpriteBatch batch) {
         if (mostrandoTransicao) {
+
+            // pausa o desenho do jogo normal
             batch.end();
 
             shapeRenderer.setProjectionMatrix(cameraTela.combined);
@@ -124,7 +128,7 @@ public float getPlayerSpawnY() {
 
     public void renderizarMapa(com.badlogic.gdx.math.Matrix4 projecao) {
         if (!mostrandoTransicao) {
-            mapaRenderer.setView(projecao, 0, 0, LARGURA_MAPA, ALTURA_MAPA);
+            mapaRenderer.setView(projecao, 0, 0, 70 * 64 * ESCALA_MAPA, 15 * 64 * ESCALA_MAPA);
             mapaRenderer.render();
         }
     }
