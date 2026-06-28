@@ -22,15 +22,18 @@ public abstract class Entidade {
         hitbox = new Rectangle(posicaoX, posicaoY, largura, altura);
     }
 
+    public void aoTocarChao(){}
+    public void aoBaterNoTeto(){}
+
     public float getAltura() {
         return altura;
     }
+    
 
     public void setAltura(float altura) {
         this.altura = altura;
         atualizarHitbox();
     }
-
     public float getLargura() {
         return largura;
     }

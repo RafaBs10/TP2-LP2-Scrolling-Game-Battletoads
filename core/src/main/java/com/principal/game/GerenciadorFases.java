@@ -1,12 +1,11 @@
 package com.principal.game;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.fases.FaseDois;
 import com.principal.game.fases.FaseUm;
 
-
-//gerencia as parada das fases
 public class GerenciadorFases {
 
     private FaseUm faseUm;
@@ -14,7 +13,6 @@ public class GerenciadorFases {
     private int faseAtual;
     private Jogador jogador;
 
-    //construtor inicializando os obj
     public GerenciadorFases(Jogador jogador) {
         this.jogador = jogador;
         this.faseAtual = 1;
@@ -23,23 +21,36 @@ public class GerenciadorFases {
         faseDois = new FaseDois(jogador);
     }
 
-    // atualiza para onde ir a fase
+    public float getPlayerSpawnXAtual() {
+    if (faseAtual == 1) {
+        return faseUm.getPlayerSpawnX();
+    } else {
+        return faseDois.getPlayerSpawnX();
+    }
+}
+
+public float getPlayerSpawnYAtual() {
+    if (faseAtual == 1) {
+        return faseUm.getPlayerSpawnY();
+    } else {
+        return faseDois.getPlayerSpawnY();
+    }
+}
+
     public void atualizar(float deltaTime) {
         if (faseAtual == 1) {
             faseUm.atualizar(deltaTime);
 
             if (faseUm.deveIrParaFaseDois()) {
                 faseAtual = 2;
-
                 jogador.setPosicaoX(0);
-                jogador.setPosicaoY(96);
+                jogador.setPosicaoY(128);
             }
+
         } else if (faseAtual == 2) {
             faseDois.atualizar(deltaTime);
         }
     }
-
-    //desenha a fase na tela
 
     public void desenhar(SpriteBatch batch) {
         if (faseAtual == 1) {
@@ -49,8 +60,6 @@ public class GerenciadorFases {
         }
     }
 
-
-    //renderiza o mapa
     public void renderizarMapa(com.badlogic.gdx.math.Matrix4 projecao) {
         if (faseAtual == 1) {
             faseUm.renderizarMapa(projecao);
@@ -59,7 +68,14 @@ public class GerenciadorFases {
         }
     }
 
-    //verifica se volta pro menu
+    public TiledMapTileLayer getCamadaTilesAtual() {
+        if (faseAtual == 1) {
+            return faseUm.getCamadaTiles();
+        } else {
+            return faseDois.getCamadaTiles();
+        }
+    }
+
     public boolean deveVoltarAoMenu() {
         if (faseAtual == 1) {
             return faseUm.deveVoltarAoMenu();
@@ -69,13 +85,10 @@ public class GerenciadorFases {
         return false;
     }
 
-    //getters
-
     public int getFaseAtual() {
         return faseAtual;
     }
 
-    //metodo q tira as parada do gerenciador
     public void dispose() {
         faseUm.dispose();
         faseDois.dispose();

@@ -20,13 +20,12 @@ public class Jogador extends EntidadeAnimada {
 
     private boolean olhandoParaEsquerda;
 
-    private float alturaPulo;
     private float velocidadeVertical;
 
     private Inimigo inimigoAlvoDoAtaque;
     private boolean danoJaAplicado;
-    private static final float VELOCIDADEANDANDO = 800;
-    private static final float VELOCIDADEENQUANTODESCE = 600f;
+    private static final float VELOCIDADEANDANDO = 500f;
+    private static final float VELOCIDADEENQUANTODESCE = 500f;
 
     @Override
     public void atualizar(float deltaTime) {
@@ -74,7 +73,7 @@ public class Jogador extends EntidadeAnimada {
             frameatual.flip(true, false);
         }
 
-        batch.draw(frameatual, getPosicaoX(), getPosicaoY() + alturaPulo, getLargura(), getAltura());
+        batch.draw(frameatual, getPosicaoX(), getPosicaoY(), getLargura(), getAltura());
     }
 
     @Override
@@ -96,7 +95,7 @@ public class Jogador extends EntidadeAnimada {
                 new TextureRegion(new Texture("Rash_Run_14.png")),
 
         };
-        setAnimacaoAndando(new Animation<>(0.1f, framesAndando));
+        setAnimacaoAndando(new Animation<>(0.05f, framesAndando));
 
         TextureRegion[] framesPulando = {
                 new TextureRegion(new Texture("RashPulando (1).png")),
@@ -108,6 +107,8 @@ public class Jogador extends EntidadeAnimada {
                 new TextureRegion(new Texture("RashPulando (7).png")),
 
         };
+
+        
         setAnimacaoPulando(new Animation<>(0.15f, framesPulando));
 
         TextureRegion[] framesAtacando = {
@@ -237,8 +238,7 @@ public class Jogador extends EntidadeAnimada {
 
     public void pular() {
         if (estaNoChao == true) {
-            alturaPulo = 0;
-            velocidadeVertical = 400f;
+            velocidadeVertical = 500f;
             estaNoChao = false;
             setEstado(EstadoEntidade.PULANDO);
         }
@@ -246,33 +246,13 @@ public class Jogador extends EntidadeAnimada {
 
     @Override
     public void atualizarHitbox() {
-
-        getHitbox().set(getPosicaoX(), getPosicaoY() + alturaPulo, getLargura(), getAltura());
+        getHitbox().set(getPosicaoX(), getPosicaoY(), getLargura(), getAltura());
     }
 
     public void atualizarPulo(float deltaTime) {
-
-        // codigo gerado por Ia:
-        // https://chatgpt.com/share/6a333947-c308-83e9-bf2a-1c06c1ee3dc1
-        // logica de como fazer a movimentação pelo o eixo y e simular uma gravidade
-        if (!estaNoChao) {
-
-            alturaPulo += velocidadeVertical * deltaTime; // a cada frame vai aumentando o eixo y do pulo
-
-            velocidadeVertical -= VELOCIDADEENQUANTODESCE * deltaTime; // isso vai diminuindo comforme o frame passa,
-                                                                       // assim quando
-                                                                       // o personagem chegar no pico do pulo, esse
-                                                                       // valor vai ficar negativo,
-                                                                       // assim subtraindo a altura do pulo e fazendo o
-                                                                       // personagem descer.
-
-            if (alturaPulo <= 0) {
-                alturaPulo = 0;
-                velocidadeVertical = 0; // aqui encostou no chao
-                estaNoChao = true;
-                setEstado(EstadoEntidade.NEUTRO);
-            }
-        }
+        velocidadeVertical -= VELOCIDADEENQUANTODESCE * deltaTime;
+        setPosicaoY(getPosicaoY() + velocidadeVertical * deltaTime);
+        estaNoChao = false;
     }
 
     public void levarDano(int dano) {
@@ -292,6 +272,23 @@ public class Jogador extends EntidadeAnimada {
     public int getPontuacao() {
         return pontos;
     }
+
+    @Override
+public void aoTocarChao() {
+    velocidadeVertical = 0;
+    estaNoChao = true;
+
+    if (getEstado() == EstadoEntidade.PULANDO) {
+        setEstado(EstadoEntidade.NEUTRO);
+    }
+}
+
+@Override
+public void aoBaterNoTeto() {
+    if (velocidadeVertical > 0) {
+        velocidadeVertical = 0;
+    }
+}
 
     public Jogador(float posicaoX, float posicaoY, float altura, float largura) {
         super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("RashNeutro.png")));

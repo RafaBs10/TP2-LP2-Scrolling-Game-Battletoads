@@ -3,25 +3,21 @@ package com.principal.game;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.JList;
-
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.principal.game.entidades.Entidade;
 import com.principal.game.entidades.EstadoEntidade;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
 import com.principal.game.entidades.VerificadorColisao;
-
 import com.principal.game.visual.Hud;
 import com.principal.game.visual.MenuPrincipal;
 import com.principal.game.visual.TelaGameOver;
 
-
-//classe principal
 public class BattleToads extends ApplicationAdapter {
 
     private SpriteBatch batch;
@@ -33,15 +29,14 @@ public class BattleToads extends ApplicationAdapter {
     private GerenciadorFases gerenciadorFases;
 
     private boolean naTelaDeMenu = true;
-    private VerificadorColisao Gerenciador;
-    private List<Entidade> Entidades;
+    private VerificadorColisao gerenciadorColisao;
+    private List<Entidade> entidades;
 
     private OrthographicCamera camera;
 
-    private static final float LARGURA_MAPA = 3000f;
-    private static final float ALTURA_MAPA  = 720f;
+    private static final float LARGURA_MAPA = 70 * 64f;
+    private static final float ALTURA_MAPA = 15 * 64f;
 
-    //funcao create
     @Override
     public void create() {
         batch = new SpriteBatch();
@@ -53,29 +48,23 @@ public class BattleToads extends ApplicationAdapter {
 
         inimigo = new Ratao(200, 96, 0, 0, null);
         inimigo.definirAlvo(jogador);
+        entidades = new ArrayList<>();
+        gerenciadorColisao = new VerificadorColisao();
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
         camera.zoom = 0.5f;
 
-        menu    = new MenuPrincipal();
+        menu = new MenuPrincipal();
         telaover = new TelaGameOver();
 
         reiniciarJogo();
-        Entidades.add(inimigo);
-        Entidades.add(jogador);
     }
 
-    //funcao render
     @Override
     public void render() {
-        ScreenUtils.clear(18 / 255f,20 / 255f, 35 / 255f, 1f);
+        ScreenUtils.clear(18 / 255f, 20 / 255f, 35 / 255f, 1f);
 
-
-
-    Gerenciador.verificarColisoesEntreTodos(Entidades);
-
-        //verificador de tela menu
         if (naTelaDeMenu == true) {
             batch.begin();
             menu.desenhar(batch);
@@ -85,50 +74,43 @@ public class BattleToads extends ApplicationAdapter {
                 naTelaDeMenu = false;
             }
 
-            //verifica se morreu
         } else if (jogador.getEstado() == EstadoEntidade.MORTO) {
             batch.begin();
             telaover.desenhar(batch);
             batch.end();
-    
-
 
             if (telaover.deveReiniciar()) {
                 reiniciarJogo();
                 naTelaDeMenu = true;
             }
 
-            //se nada dql aconteceu acontece o else
         } else {
-            jogador.atualizar(Gdx.graphics.getDeltaTime());
-            inimigo.atualizar(Gdx.graphics.getDeltaTime());
+            float deltaTime = Gdx.graphics.getDeltaTime();
 
-            gerenciadorFases.atualizar(Gdx.graphics.getDeltaTime());
+            jogador.atualizar(deltaTime);
+            inimigo.atualizar(deltaTime);
+
+            TiledMapTileLayer camadaTiles = gerenciadorFases.getCamadaTilesAtual();
+
+            gerenciadorColisao.verificarColisaoComMapa(jogador, camadaTiles);
+            gerenciadorColisao.verificarColisaoComMapa(inimigo, camadaTiles);
+            gerenciadorColisao.verificarColisoesEntreTodos(entidades);
+
+            gerenciadorFases.atualizar(deltaTime);
 
             if (gerenciadorFases.deveVoltarAoMenu()) {
                 reiniciarJogo();
                 naTelaDeMenu = true;
+                return;
             }
 
-            camera.zoom = 1f;
+            atualizarCamera();
 
-            float larguraVisivel       = camera.viewportWidth * camera.zoom;
-            float metadeLarguraVisivel = larguraVisivel / 2f;
-
-            float alvoX    = jogador.getPosicaoX() + jogador.getLargura() / 2;
-            float novaPosX = Math.max(alvoX, metadeLarguraVisivel);
-            novaPosX       = Math.min(novaPosX, LARGURA_MAPA - metadeLarguraVisivel);
-
-            camera.position.set(novaPosX, 240, 0);
-            camera.update();
-
-            //renderiza a fase
             gerenciadorFases.renderizarMapa(camera.combined);
 
             batch.setProjectionMatrix(camera.combined);
             batch.begin();
 
-            //desenha as coisas do jogo
             jogador.desenhar(batch);
             inimigo.desenhar(batch);
             hud.desenhar(batch);
@@ -138,27 +120,60 @@ public class BattleToads extends ApplicationAdapter {
         }
     }
 
-    //reinicia jogo, pra nao ficar reiniciando fase como se tive no meio dela
-    public void reiniciarJogo() {
-        jogador = new Jogador(0, 96, 50, 80);
+    private void atualizarCamera() {
+        camera.zoom = 1f;
 
-        inimigo = new Ratao(200, 96, 0, 0, null);
+        float larguraVisivel = camera.viewportWidth * camera.zoom;
+        float metadeLarguraVisivel = larguraVisivel / 2f;
+
+        float alturaVisivel = camera.viewportHeight * camera.zoom;
+        float metadeAlturaVisivel = alturaVisivel / 2f;
+
+        float alvoX = jogador.getPosicaoX() + jogador.getLargura() / 2f;
+        float novaPosX = Math.max(alvoX, metadeLarguraVisivel);
+        novaPosX = Math.min(novaPosX, LARGURA_MAPA - metadeLarguraVisivel);
+
+        float alvoY = jogador.getPosicaoY() + jogador.getAltura() / 2f;
+        float novaPosY = Math.max(alvoY, metadeAlturaVisivel);
+        novaPosY = Math.min(novaPosY, ALTURA_MAPA - metadeAlturaVisivel);
+
+        camera.position.set(novaPosX, novaPosY, 0);
+        camera.update();
+    }
+
+    
+
+    public void reiniciarJogo() {
+        
+        jogador = new Jogador(0, 150, 50, 80);
+
+        inimigo = new Ratao(200, 128, 40, 20, null);
         inimigo.definirAlvo(jogador);
+
+        entidades.clear();
+        entidades.add(jogador);
+        entidades.add(inimigo);
 
         hud = new Hud(jogador);
 
         if (gerenciadorFases != null) {
             gerenciadorFases.dispose();
         }
-        //coloca o jogador na fase 
-        gerenciadorFases = new GerenciadorFases(jogador);
+  gerenciadorFases = new GerenciadorFases(jogador);
 
-        camera.zoom = 0.5f;
-        camera.position.set(400, 240, 0);
-        camera.update();
+    jogador.setPosicaoX(gerenciadorFases.getPlayerSpawnXAtual());
+    jogador.setPosicaoY(gerenciadorFases.getPlayerSpawnYAtual());
+    jogador.aoTocarChao();
+
+    entidades.clear();
+    entidades.add(jogador);
+    entidades.add(inimigo);
+
+    camera.zoom = 0.5f;
+    camera.position.set(400, 240, 0);
+    camera.update();
     }
 
-    //tira a galera toda
     @Override
     public void dispose() {
         batch.dispose();
