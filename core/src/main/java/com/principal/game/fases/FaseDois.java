@@ -34,7 +34,7 @@ public class FaseDois extends Fase {
 
     @Override
     public void atualizar(float deltaTime) {
-        if (mostrandoVitoria == false) {
+        if (mostrandoVitoria == true) {
             if (telaVitoria.deveVoltarAoMenu()) {
                 voltarAoMenu = true;
             }
@@ -51,16 +51,18 @@ public class FaseDois extends Fase {
 
     @Override
     public void desenhar(SpriteBatch batch) {
-        if (mostrandoVitoria == false) {
+        if (mostrandoVitoria == true) {
             telaVitoria.desenhar(batch);
         }
     }
 
     public void renderizarMapa(com.badlogic.gdx.math.Matrix4 projecao) {
-        if (mostrandoVitoria) return;
-
-        mapaRenderer.setView(projecao, 0, 0, 70 * 64 * ESCALA_MAPA, 15 * 64 * ESCALA_MAPA);
+        if (!mostrandoVitoria){
+                    mapaRenderer.setView(projecao, 0, 0, 70 * 64 * ESCALA_MAPA, 15 * 64 * ESCALA_MAPA);
         mapaRenderer.render();
+        }
+
+
     }
 
     public boolean isMostrandoVitoria() { 

@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.principal.game.entidades.Entidade;
+import com.principal.game.entidades.EstadoEntidade;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
 import com.principal.game.entidades.VerificadorColisao;
@@ -46,7 +47,7 @@ public class BattleToads extends ApplicationAdapter {
         batch = new SpriteBatch();
         Entidades = new ArrayList<>();
         Gerenciador = new VerificadorColisao();
-        mapa = new Texture("mapa.jpg");
+        //mapa = new Texture("mapa.jpg");
 
         jogador = new Jogador(0, 96, 50, 80);
 
