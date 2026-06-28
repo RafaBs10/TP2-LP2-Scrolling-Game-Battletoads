@@ -1,21 +1,28 @@
 package com.principal.game;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JList;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.principal.game.entidades.EstadoEntidade;
+import com.principal.game.entidades.Entidade;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
+import com.principal.game.entidades.VerificadorColisao;
 
 public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture mapa;
     private Jogador jogador;
     private Ratao inimigo;
-    private boolean jogadorMorreu;
+    private VerificadorColisao Gerenciador;
+    private List<Entidade> Entidades;
 
     private OrthographicCamera camera;
 
@@ -25,6 +32,7 @@ public class BattleToads extends ApplicationAdapter {
     @Override
     public void create() {
         batch = new SpriteBatch();
+        Entidades = new ArrayList<>();
 
         mapa = new Texture("mapa.jpg");
 
@@ -36,18 +44,24 @@ public class BattleToads extends ApplicationAdapter {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
         camera.zoom = 0.5f;
+        Entidades.add(inimigo);
+        Entidades.add(jogador);
     }
 
   @Override
 public void render() {
     ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-    
+
+
+    Gerenciador.verificarColisoesEntreTodos(Entidades);
 
     if(!jogador.jogadorMorreu()){
     jogador.atualizar(Gdx.graphics.getDeltaTime());
     inimigo.atualizar(Gdx.graphics.getDeltaTime());
     }
+
+    
 
 
     camera.zoom = 1f;
