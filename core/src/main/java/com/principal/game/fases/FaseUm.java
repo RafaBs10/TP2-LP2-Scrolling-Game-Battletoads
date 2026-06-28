@@ -9,21 +9,25 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.principal.game.entidades.Jogador;
+import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.maps.objects.RectangleMapObject;
+import com.badlogic.gdx.math.Rectangle;
 
 public class FaseUm extends Fase {
 
     private TiledMap mapa;
+    private TiledMapTileLayer camadaTiles;
     private OrthogonalTiledMapRenderer mapaRenderer;
 
-    // ajusta tamanho do mapa na tela
-    private static final float ESCALA_MAPA = 3000f / (70 * 64f);
+    private static final float LARGURA_MAPA = 70 * 64f;
+    private static final float ALTURA_MAPA = 15 * 64f;
 
     private Jogador jogador;
 
-    // variaveis de verificacao
     private boolean mostrandoTransicao = false;
     private boolean irParaFaseDois = false;
     private boolean voltarAoMenu = false;
@@ -34,31 +38,25 @@ public class FaseUm extends Fase {
 
     private OrthographicCamera cameraTela;
 
-    // contrutor da fase um
     public FaseUm(Jogador jogador) {
         super(1, "Fase 1");
-        // pega o jogador
         this.jogador = jogador;
 
-        // carrega o mapa com a escala correta
         mapa = new TmxMapLoader().load("fase1_battletoads.tmx");
-        mapaRenderer = new OrthogonalTiledMapRenderer(mapa, ESCALA_MAPA);
+        camadaTiles = (TiledMapTileLayer) mapa.getLayers().get("Tiles");
+        mapaRenderer = new OrthogonalTiledMapRenderer(mapa);
 
-        // mede os textos e desenha fonte
         shapeRenderer = new ShapeRenderer();
         fonte = new BitmapFont();
         fonte.getData().setScale(2f);
         layout = new GlyphLayout();
 
-        // deixa camera no tamanho da tela
         cameraTela = new OrthographicCamera();
         cameraTela.setToOrtho(false, 800, 480);
     }
 
     @Override
     public void atualizar(float deltaTime) {
-        // verifica a transicao, se o cara aperta enter vai pra proxima se nao ele volta
-        // pro menu
         if (mostrandoTransicao) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
                 irParaFaseDois = true;
@@ -69,41 +67,55 @@ public class FaseUm extends Fase {
             return;
         }
 
-        // pegar o limite do mapa1
-        if (jogador.getPosicaoX() > 2900) {
+        if (jogador.getPosicaoX() > LARGURA_MAPA - 180) {
             mostrandoTransicao = true;
         }
     }
 
+    public float getPlayerSpawnX() {
+    MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
+
+    if (objetoSpawn instanceof RectangleMapObject) {
+        Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
+        return retanguloSpawn.x;
+    }
+
+    return 0;
+}
+
+public float getPlayerSpawnY() {
+    MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
+
+    if (objetoSpawn instanceof RectangleMapObject) {
+        Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
+        return retanguloSpawn.y;
+    }
+
+    return 128;
+}
+
     @Override
     public void desenhar(SpriteBatch batch) {
         if (mostrandoTransicao) {
-
-            // pausa o desenho do jogo normal
             batch.end();
 
-            // coloca o fundo do codigo preto
             shapeRenderer.setProjectionMatrix(cameraTela.combined);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
             shapeRenderer.setColor(Color.BLACK);
             shapeRenderer.rect(0, 0, 800, 480);
             shapeRenderer.end();
 
-            // prepara pra desenhar as letrinha
             batch.setProjectionMatrix(cameraTela.combined);
             batch.begin();
 
-            // seta o texto
             fonte.setColor(Color.WHITE);
             layout.setText(fonte, "FASE 1 CONCLUIDA!");
             fonte.draw(batch, "FASE 1 CONCLUIDA!", (800 - layout.width) / 2f, 320);
 
-            // seta segundo texto
             fonte.setColor(Color.GREEN);
             layout.setText(fonte, "ENTER - Proxima fase");
             fonte.draw(batch, "ENTER - Proxima fase", (800 - layout.width) / 2f, 240);
 
-            // seta terceiro texto
             fonte.setColor(Color.RED);
             layout.setText(fonte, "ESC - Voltar ao menu");
             fonte.draw(batch, "ESC - Voltar ao menu", (800 - layout.width) / 2f, 180);
@@ -112,13 +124,15 @@ public class FaseUm extends Fase {
 
     public void renderizarMapa(com.badlogic.gdx.math.Matrix4 projecao) {
         if (!mostrandoTransicao) {
-            mapaRenderer.setView(projecao, 0, 0, 70 * 64 * ESCALA_MAPA, 15 * 64 * ESCALA_MAPA);
+            mapaRenderer.setView(projecao, 0, 0, LARGURA_MAPA, ALTURA_MAPA);
             mapaRenderer.render();
         }
-
     }
 
-    //metodos getters
+    public TiledMapTileLayer getCamadaTiles() {
+        return camadaTiles;
+    }
+
     public boolean isMostrandoTransicao() {
         return mostrandoTransicao;
     }
@@ -131,7 +145,6 @@ public class FaseUm extends Fase {
         return voltarAoMenu;
     }
 
-    //metodo pra tirar as parada da tela
     @Override
     public void dispose() {
         mapa.dispose();

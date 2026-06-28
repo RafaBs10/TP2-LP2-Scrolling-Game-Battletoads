@@ -1,19 +1,24 @@
 package com.principal.game.fases;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Rectangle;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.visual.TelaVitoria;
 
-
-//fase dois, nao muda tanto da faseum, so muda o jeito q vai terminar, que o rafael borges vai implementar
 public class FaseDois extends Fase {
 
     private TiledMap mapa;
+    private TiledMapTileLayer camadaTiles;
     private OrthogonalTiledMapRenderer mapaRenderer;
-    private static final float ESCALA_MAPA = 3000f / (70 * 64f);
+
+    private static final float LARGURA_MAPA = 70 * 64f;
+    private static final float ALTURA_MAPA = 15 * 64f;
 
     private Jogador jogador;
 
@@ -27,7 +32,8 @@ public class FaseDois extends Fase {
         this.jogador = jogador;
 
         mapa = new TmxMapLoader().load("fase2_battletoads.tmx");
-        mapaRenderer = new OrthogonalTiledMapRenderer(mapa, ESCALA_MAPA);
+        camadaTiles = (TiledMapTileLayer) mapa.getLayers().get("Tiles");
+        mapaRenderer = new OrthogonalTiledMapRenderer(mapa);
 
         telaVitoria = new TelaVitoria();
     }
@@ -41,9 +47,8 @@ public class FaseDois extends Fase {
             return;
         }
 
-        // TODO: rafael borges por favor mexer aqui quando o boss morrer
+        // Coloque aqui a regra para derrotar o boss.
     }
-
 
     public void bossDerrotado() {
         mostrandoVitoria = true;
@@ -57,23 +62,46 @@ public class FaseDois extends Fase {
     }
 
     public void renderizarMapa(com.badlogic.gdx.math.Matrix4 projecao) {
-        if (!mostrandoVitoria){
-                    mapaRenderer.setView(projecao, 0, 0, 70 * 64 * ESCALA_MAPA, 15 * 64 * ESCALA_MAPA);
-        mapaRenderer.render();
+        if (!mostrandoVitoria) {
+            mapaRenderer.setView(projecao, 0, 0, LARGURA_MAPA, ALTURA_MAPA);
+            mapaRenderer.render();
         }
-
-
     }
 
-    public boolean isMostrandoVitoria() { 
-        return mostrandoVitoria; 
+    public TiledMapTileLayer getCamadaTiles() {
+        return camadaTiles;
     }
-    public boolean deveVoltarAoMenu()   {
-         return voltarAoMenu; 
-        }
 
+    public boolean isMostrandoVitoria() {
+        return mostrandoVitoria;
+    }
 
-    //metodo de tirar as parada
+    public boolean deveVoltarAoMenu() {
+        return voltarAoMenu;
+    }
+
+    public float getPlayerSpawnX() {
+    MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
+
+    if (objetoSpawn instanceof RectangleMapObject) {
+        Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
+        return retanguloSpawn.x;
+    }
+
+    return 0;
+}
+
+public float getPlayerSpawnY() {
+    MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
+
+    if (objetoSpawn instanceof RectangleMapObject) {
+        Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
+        return retanguloSpawn.y;
+    }
+
+    return 128;
+}
+
     @Override
     public void dispose() {
         mapa.dispose();
