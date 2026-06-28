@@ -1,13 +1,19 @@
 package com.principal.game;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JList;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.principal.game.entidades.EstadoEntidade;
+import com.principal.game.entidades.Entidade;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.Ratao;
+import com.principal.game.entidades.VerificadorColisao;
 
 import com.principal.game.visual.Hud;
 import com.principal.game.visual.MenuPrincipal;
@@ -26,6 +32,8 @@ public class BattleToads extends ApplicationAdapter {
     private GerenciadorFases gerenciadorFases;
 
     private boolean naTelaDeMenu = true;
+    private VerificadorColisao Gerenciador;
+    private List<Entidade> Entidades;
 
     private OrthographicCamera camera;
 
@@ -36,6 +44,14 @@ public class BattleToads extends ApplicationAdapter {
     @Override
     public void create() {
         batch = new SpriteBatch();
+        Entidades = new ArrayList<>();
+        Gerenciador = new VerificadorColisao();
+        mapa = new Texture("mapa.jpg");
+
+        jogador = new Jogador(0, 96, 50, 80);
+
+        inimigo = new Ratao(200, 96, 0, 0, null);
+        inimigo.definirAlvo(jogador);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
@@ -45,6 +61,8 @@ public class BattleToads extends ApplicationAdapter {
         telaover = new TelaGameOver();
 
         reiniciarJogo();
+        Entidades.add(inimigo);
+        Entidades.add(jogador);
     }
 
     //funcao render
@@ -52,6 +70,9 @@ public class BattleToads extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(18 / 255f,20 / 255f, 35 / 255f, 1f);
 
+
+
+    Gerenciador.verificarColisoesEntreTodos(Entidades);
 
         //verificador de tela menu
         if (naTelaDeMenu == true) {
@@ -68,6 +89,8 @@ public class BattleToads extends ApplicationAdapter {
             batch.begin();
             telaover.desenhar(batch);
             batch.end();
+    
+
 
             if (telaover.deveReiniciar()) {
                 reiniciarJogo();

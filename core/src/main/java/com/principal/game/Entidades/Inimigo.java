@@ -3,7 +3,7 @@ package com.principal.game.entidades;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
-public abstract class Inimigo extends Entidade {
+public abstract class Inimigo extends EntidadeAnimada {
     private int vida;
     private int pontosPorDerrota;
 
