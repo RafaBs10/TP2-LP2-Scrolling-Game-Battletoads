@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.Input.Keys;
 
-public class Jogador extends Entidade {
+public class Jogador extends EntidadeAnimada {
 
     private int vidaJogador;
     private int pontos; // quando atacar e matar o inimigo vai receber pontos
