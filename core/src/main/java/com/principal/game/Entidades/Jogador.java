@@ -23,7 +23,7 @@ public class Jogador extends Entidade {
 
     private Inimigo inimigoAlvoDoAtaque;
     private boolean danoJaAplicado;
-    private static final float VELOCIDADEANDANDO = 150;
+    private static final float VELOCIDADEANDANDO = 800;
     private static final float VELOCIDADEENQUANTODESCE = 600f;
 
     @Override
