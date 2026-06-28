@@ -5,12 +5,14 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.principal.game.GerenciadorDePontos;
 import com.badlogic.gdx.Input.Keys;
 
 public class Jogador extends EntidadeAnimada {
 
     private int vidaJogador;
     private int pontos; // quando atacar e matar o inimigo vai receber pontos
+    private GerenciadorDePontos gerenciadorDePontos;
     private boolean estaNoChao; // deve ser possivel fazer o jogador pular, porem n sei ainda como farei para
                                 // testar
     // se esta no chao ou nao, mas coloquei a variavel aqui porque irei usar no
@@ -38,6 +40,12 @@ public class Jogador extends EntidadeAnimada {
                                                                                                        // aplicar o dano
             if (inimigoAlvoDoAtaque != null) {
                 inimigoAlvoDoAtaque.levarDano(1);
+
+                // se o inimigo morreu com esse golpe, soma os pontos dele
+                if (inimigoAlvoDoAtaque.getEstado() == EstadoEntidade.MORTO) {
+                    gerenciadorDePontos.adicionarPontos(inimigoAlvoDoAtaque.getPontosPorDerrota());
+                    pontos = gerenciadorDePontos.getPontuacao();
+                }
             }
             danoJaAplicado = true;
         }
@@ -183,7 +191,7 @@ public class Jogador extends EntidadeAnimada {
             estaTomandoDano = false;
         }
 
-        if (!estaAtacando && !estaTomandoDano && getEstado()!=EstadoEntidade.MORTO) {
+        if (!estaAtacando && !estaTomandoDano && getEstado() != EstadoEntidade.MORTO) {
             if (Gdx.input.isKeyPressed(Keys.A)) {
                 setPosicaoX(getPosicaoX() - VELOCIDADEANDANDO * deltaTime);
                 jogadorMoveu = true;
@@ -204,7 +212,7 @@ public class Jogador extends EntidadeAnimada {
 
         if ((getEstado() != EstadoEntidade.ATACANDO || animacaoAtacandoTerminou())
                 && (getEstado() != EstadoEntidade.LEVANDO_DANO || animacaoLevandoDanoTerminou())
-            && getEstado() != EstadoEntidade.MORTO) {
+                && getEstado() != EstadoEntidade.MORTO) {
             if (estaNoChao == false) {
                 setEstado(EstadoEntidade.PULANDO);
             } else if (jogadorMoveu) {
@@ -220,7 +228,8 @@ public class Jogador extends EntidadeAnimada {
 
         if (Gdx.input.isKeyJustPressed(Keys.L)) {
             levarDano(10); // teste do dano
-        }   if (Gdx.input.isKeyJustPressed(Keys.M)) {
+        }
+        if (Gdx.input.isKeyJustPressed(Keys.M)) {
             setEstado(EstadoEntidade.MORTO);// teste de morte
         }
 
@@ -287,7 +296,8 @@ public class Jogador extends EntidadeAnimada {
     public Jogador(float posicaoX, float posicaoY, float altura, float largura) {
         super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("RashNeutro.png")));
         this.vidaJogador = 100;
-        this.pontos = 0;
+        this.pontos = 0;    
+        this.gerenciadorDePontos = new GerenciadorDePontos();
         this.estaNoChao = true;
         carregarAnimacoes();
 
