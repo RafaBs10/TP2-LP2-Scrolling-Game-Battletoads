@@ -86,14 +86,20 @@ public class EntidadeAnimada extends Entidade {
                 return getTextura();
             }
         } else if (estado == EstadoEntidade.PATRULHANDOMAPA) {
-            if (animacaoAndando != null) {
-                return animacaoAndando.getKeyFrame(tempoEstado, true);
+            if (animacaoPulando != null) { // Walk
+                return animacaoPulando.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.PATRULHANDOMAPA) {
+            if (animacaoPulando != null) {
+                return animacaoPulando.getKeyFrame(tempoEstado, true);
             } else {
                 return getTextura();
             }
         } else if (estado == EstadoEntidade.PERSEGUINDOJOGADOR) {
-            if (animacaoPulando != null) {
-                return animacaoPulando.getKeyFrame(tempoEstado, true);
+            if (animacaoAtacando != null) {
+                return animacaoAtacando.getKeyFrame(tempoEstado, true);
             } else {
                 return getTextura();
             }

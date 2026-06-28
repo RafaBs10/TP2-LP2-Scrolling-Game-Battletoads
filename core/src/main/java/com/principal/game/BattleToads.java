@@ -146,7 +146,7 @@ public class BattleToads extends ApplicationAdapter {
 
         // reinicia inimigo pra nao ficar no mesmo lugar q ele tava quando o
         // player,ganhou o perdeu o jogo
-        inimigo = new Ratao(200, 96, 0, 0, null);
+        inimigo = new Ratao(200, 96, 60, 40, null);
         inimigo.definirAlvo(jogador);
 
         hud = new Hud(jogador);

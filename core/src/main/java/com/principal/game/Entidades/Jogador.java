@@ -196,7 +196,7 @@ public class Jogador extends EntidadeAnimada {
             }
         }
 
-        if (Gdx.input.isKeyJustPressed(Keys.Z)) {
+        if (Gdx.input.isKeyJustPressed(Keys.J)) {
             setEstado(EstadoEntidade.ATACANDO);
             inimigoAlvoDoAtaque = null;
             danoJaAplicado = false;
@@ -214,7 +214,7 @@ public class Jogador extends EntidadeAnimada {
             }
         }
 
-        if (Gdx.input.isKeyJustPressed(Keys.X)) {
+        if (Gdx.input.isKeyJustPressed(Keys.SPACE)) {
             pular();
         }
 
