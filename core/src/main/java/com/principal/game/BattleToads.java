@@ -46,14 +46,14 @@ public class BattleToads extends ApplicationAdapter {
         telaover = new TelaGameOver();
         telavitoria = new TelaVitoria();
 
-        inimigo = new Ratao(200, 96, 0, 0, null);
+        inimigo = new Ratao(200, 96, 60, 40, null);
         inimigo.definirAlvo(jogador);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
         camera.zoom = 0.5f;
 
-        //sempre inicia jogo zerado
+        // sempre inicia jogo zerado
         reiniciarJogo();
     }
 
@@ -139,22 +139,23 @@ public class BattleToads extends ApplicationAdapter {
         }
 
     }
-    //metodo pra reiniciar o jogo direito, se nao vai ficar com os mesmos stats 
+
+    // metodo pra reiniciar o jogo direito, se nao vai ficar com os mesmos stats
     public void reiniciarJogo() {
-    jogador = new Jogador(0, 96, 50, 80);
-    
+        jogador = new Jogador(0, 96, 50, 80);
 
-    //reinicia inimigo pra nao ficar no mesmo lugar q ele tava quando o player,ganhou o perdeu o jogo
-    inimigo = new Ratao(200, 96, 0, 0, null);
-    inimigo.definirAlvo(jogador);
+        // reinicia inimigo pra nao ficar no mesmo lugar q ele tava quando o
+        // player,ganhou o perdeu o jogo
+        inimigo = new Ratao(200, 96, 0, 0, null);
+        inimigo.definirAlvo(jogador);
 
-    hud = new Hud(jogador);
+        hud = new Hud(jogador);
 
-    //reseta a camera
-    camera.zoom = 0.5f;
-    camera.position.set(400, 240, 0);
-    camera.update();
-}
+        // reseta a camera
+        camera.zoom = 0.5f;
+        camera.position.set(400, 240, 0);
+        camera.update();
+    }
 
     @Override
     public void dispose() {

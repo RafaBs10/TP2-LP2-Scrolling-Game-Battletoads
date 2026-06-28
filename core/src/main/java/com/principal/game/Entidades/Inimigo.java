@@ -9,7 +9,7 @@ public abstract class Inimigo extends EntidadeAnimada {
 
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
             int pontosPorDerrota) {
-        super(posicaoX, posicaoY, 40, 20, new TextureRegion(new Texture("ToadNeutro.png")));
+        super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("Hedgear_NewIdle_01_x02.png")));
         this.vida = vida;
         this.pontosPorDerrota = pontosPorDerrota;
     }
