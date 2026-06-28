@@ -5,12 +5,24 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 public abstract class Inimigo extends EntidadeAnimada {
     private int vida;
     private int pontosPorDerrota;
+    private float limiteEsquerda;
+    private float limiteDireita;
 
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
             int pontosPorDerrota) {
         super(posicaoX, posicaoY, altura, largura, textura);
         this.vida = vida;
         this.pontosPorDerrota = pontosPorDerrota;
+        this.limiteEsquerda = posicaoX - 200f;
+        this.limiteDireita = posicaoX + 200f;
+    }
+
+    public float getLimiteEsquerda() {
+        return limiteEsquerda;
+    }
+
+    public float getLimiteDireita() {
+        return limiteDireita;
     }
 
     public void levarDano(int quantidade) {

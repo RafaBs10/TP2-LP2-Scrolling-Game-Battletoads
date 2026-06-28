@@ -41,7 +41,7 @@ public class BattleToads extends ApplicationAdapter {
         batch = new SpriteBatch();
         Entidades = new ArrayList<>();
         Gerenciador = new VerificadorColisao();
-        mapa = new Texture("mapa.jpg");
+        mapa = new Texture("mapas/mapa.jpg");
 
         jogador = new Jogador(0, 96, 50, 80);
         hud = new Hud(jogador);

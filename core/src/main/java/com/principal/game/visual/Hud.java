@@ -13,33 +13,28 @@ public class Hud {
     Jogador player;
     FitViewport vizualização;
 
-    //construtor do hud
-    public Hud(Jogador player){
+    // construtor do hud
+    public Hud(Jogador player) {
         cameraexclusiva = new OrthographicCamera();
-        //seta a camera,lente,posicao
+        // seta a camera,lente,posicao
         cameraexclusiva.setToOrtho(false, 800, 480);
         carimbahud = new BitmapFont();
 
         this.player = player;
     }
 
+    // funcao que desenha o hud
+    public void desenhar(SpriteBatch batch) {
 
-    //funcao que desenha o hud
-  public void desenhar(SpriteBatch batch) {
+        // ajusta as parada para ficar alinhada com a camera
+        batch.setProjectionMatrix(cameraexclusiva.combined);
 
+        carimbahud.draw(batch, "Vida: " + player.getVida(), 20, 460);
+        carimbahud.draw(batch, "Pontos: " + player.getPontuacao(), 20, 430);
+    }
 
-    //ajusta as parada para ficar alinhada com a camera
-    batch.setProjectionMatrix(cameraexclusiva.combined);
+    public void dispose() {
+        carimbahud.dispose();
+    }
 
-
-    
-    carimbahud.draw(batch, "Vida: "  + player.getVida() ,20, 460);       
-    carimbahud.draw(batch, "Pontos: " + player.getPontuacao() , 20, 430);   
-}
-    
-
-public void dispose(){
-    carimbahud.dispose();
-}
-    
 }

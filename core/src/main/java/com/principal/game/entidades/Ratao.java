@@ -12,8 +12,7 @@ public class Ratao extends Inimigo {
     private Entidade alvo;
     private static final float RAIO_PERCEPCAO = 80f; // Se tiver mt roubado com a IA achando inimigo rapido, muda esse
                                                      // valo ai
-    private static final float LIMITE_PATRULHA_ESQUERDA = 100f;
-    private static final float LIMITE_PATRULHA_DIREITA = 400f;
+
     private boolean olhandoEsquerda = false;
 
     public void definirAlvo(Entidade alvo) {
@@ -31,44 +30,44 @@ public class Ratao extends Inimigo {
     @Override
     public void carregarAnimacoes() {
         TextureRegion[] framesIdle = {
-                new TextureRegion(new Texture("Hedgear_NewIdle_01_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_03_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_05_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_07_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_09_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_11_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_13_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_15_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_17_x02.png")),
-                new TextureRegion(new Texture("Hedgear_NewIdle_19_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_09_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_11_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_13_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_15_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_17_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_19_x02.png")),
         };
         setAnimacaoAndando(new Animation<>(0.1f, framesIdle)); // NEUTRO/parado
 
         TextureRegion[] framesWalk = {
-                new TextureRegion(new Texture("Hedgear_NewForwardWalk_01_x03.png")),
-                new TextureRegion(new Texture("Hedgear_NewForwardWalk_04_x03.png")),
-                new TextureRegion(new Texture("Hedgear_NewForwardWalk_07_x03.png")),
-                new TextureRegion(new Texture("Hedgear_NewForwardWalk_10_x03.png")),
-                new TextureRegion(new Texture("Hedgear_NewForwardWalk_13_x03.png")),
-                new TextureRegion(new Texture("Hedgear_NewForwardWalk_16_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_01_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_04_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_07_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_10_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_13_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_16_x03.png")),
         };
         setAnimacaoPulando(new Animation<>(0.1f, framesWalk)); // PATRULHA
         setAnimacaoAtacando(new Animation<>(0.07f, framesWalk)); // PERSEGUIÇÃO (mais rápido)
 
         TextureRegion[] framesHit = {
-                new TextureRegion(new Texture("Hedgear_Hit_Right_to_Dazed_01_x02.png")),
-                new TextureRegion(new Texture("Hedgear_Hit_Right_to_Dazed_03_x02.png")),
-                new TextureRegion(new Texture("Hedgear_Hit_Right_to_Dazed_05_x02.png")),
-                new TextureRegion(new Texture("Hedgear_Hit_Right_to_Dazed_07_x02.png")),
-                new TextureRegion(new Texture("Hedgear_Hit_Right_to_Dazed_09_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_09_x02.png")),
         };
         setLevandoDano(new Animation<>(0.1f, framesHit));
 
         TextureRegion[] framesMorto = {
-                new TextureRegion(new Texture("Hedgear_Into_KnockDown_01_X2.png")),
-                new TextureRegion(new Texture("Hedgear_Into_KnockDown_03_X2.png")),
-                new TextureRegion(new Texture("Hedgear_Into_KnockDown_05_X2.png")),
-                new TextureRegion(new Texture("Hedgear_Into_KnockDown_07_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_01_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_03_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_05_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_07_X2.png")),
         };
         setMorrendo(new Animation<>(0.15f, framesMorto));
     }
@@ -89,7 +88,7 @@ public class Ratao extends Inimigo {
             case PATRULHANDOMAPA:
                 setPosicaoX(getPosicaoX() + (velocidadeX * deltaTime));
                 // inverte direção ao bater nos limites
-                if (getPosicaoX() >= LIMITE_PATRULHA_DIREITA || getPosicaoX() <= LIMITE_PATRULHA_ESQUERDA) {
+                if (getPosicaoX() >= getLimiteDireita() || getPosicaoX() <= getLimiteEsquerda()) {
                     velocidadeX = -velocidadeX;
                 }
                 // mathabs é pra ignorar o valor do resultado da operação, porque se for

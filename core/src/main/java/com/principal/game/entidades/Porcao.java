@@ -10,8 +10,6 @@ public class Porcao extends Inimigo {
     private float velocidadePerseguicao;
     private Entidade alvo;
     private static final float RAIO_PERCEPCAO = 250f;
-    private static final float LIMITE_PATRULHA_ESQUERDA = 100f;
-    private static final float LIMITE_PATRULHA_DIREITA = 800f;
     private boolean olhandoEsquerda = false;
 
     public Porcao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
@@ -31,17 +29,27 @@ public class Porcao extends Inimigo {
         // ATENÇÃO: Substitua os PNGs abaixo pelos sprites reais do Boss.
         // Deixei os do Ratão temporariamente para o seu jogo compilar sem fechar
         // sozinho.
-        TextureRegion[] framesIdle = { new TextureRegion(new Texture("Hedgear_NewIdle_01_x02.png")) };
+        TextureRegion[] framesIdle = {
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_09_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_11_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_13_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_15_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_17_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_19_x02.png")), };
         setAnimacaoAndando(new Animation<>(0.1f, framesIdle));
 
-        TextureRegion[] framesWalk = { new TextureRegion(new Texture("Hedgear_NewForwardWalk_01_x03.png")) };
+        TextureRegion[] framesWalk = { new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_01_x03.png")) };
         setAnimacaoPulando(new Animation<>(0.1f, framesWalk));
         setAnimacaoAtacando(new Animation<>(0.07f, framesWalk));
 
-        TextureRegion[] framesHit = { new TextureRegion(new Texture("Hedgear_Hit_Right_to_Dazed_01_x02.png")) };
+        TextureRegion[] framesHit = { new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_01_x02.png")) };
         setLevandoDano(new Animation<>(0.1f, framesHit));
 
-        TextureRegion[] framesMorto = { new TextureRegion(new Texture("Hedgear_Into_KnockDown_01_X2.png")) };
+        TextureRegion[] framesMorto = { new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_01_X2.png")) };
         setMorrendo(new Animation<>(0.15f, framesMorto));
     }
 
@@ -63,7 +71,7 @@ public class Porcao extends Inimigo {
         switch (getEstado()) {
             case PATRULHANDOMAPA:
                 setPosicaoX(getPosicaoX() + (velocidadeX * deltaTime));
-                if (getPosicaoX() >= LIMITE_PATRULHA_DIREITA || getPosicaoX() <= LIMITE_PATRULHA_ESQUERDA) {
+                if (getPosicaoX() >= getLimiteDireita() || getPosicaoX() <= getLimiteEsquerda()) {
                     velocidadeX = -velocidadeX;
                 }
                 if (alvo != null && Math.abs(getPosicaoX() - alvo.getPosicaoX()) <= RAIO_PERCEPCAO) {

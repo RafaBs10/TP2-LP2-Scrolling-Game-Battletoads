@@ -19,17 +19,17 @@ public class TelaVitoria {
         cameravitoria.setToOrtho(false, 800, 480);
         carimbavitoria = new BitmapFont();
         // Troque pelo nome da sua imagem de vitória
-        imagemvitoria = new Texture("battletoadsfundovitoria.png"); 
+        imagemvitoria = new Texture("telas/battletoadsfundovitoria.png");
     }
 
     public void desenhar(SpriteBatch batch) {
         batch.setProjectionMatrix(cameravitoria.combined);
-        
+
         batch.draw(imagemvitoria, 0, 0, 800, 480);
-        
-        carimbavitoria.setColor(Color.YELLOW); 
-        carimbavitoria.draw(batch, "VOCE VENCEU!", 330, 200); 
-        
+
+        carimbavitoria.setColor(Color.YELLOW);
+        carimbavitoria.draw(batch, "VOCE VENCEU!", 330, 200);
+
         carimbavitoria.setColor(Color.WHITE);
         carimbavitoria.draw(batch, "APERTE ENTER PARA VOLTAR AO MENU", 250, 150);
     }

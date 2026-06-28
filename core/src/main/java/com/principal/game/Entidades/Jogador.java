@@ -72,86 +72,86 @@ public class Jogador extends EntidadeAnimada {
     @Override
     public void carregarAnimacoes() {
         TextureRegion[] framesAndando = {
-                new TextureRegion(new Texture("Rash_Run_1.png")),
-                new TextureRegion(new Texture("Rash_Run_2.png")),
-                new TextureRegion(new Texture("Rash_Run_3.png")),
-                new TextureRegion(new Texture("Rash_Run_4.png")),
-                new TextureRegion(new Texture("Rash_Run_5.png")),
-                new TextureRegion(new Texture("Rash_Run_6.png")),
-                new TextureRegion(new Texture("Rash_Run_7.png")),
-                new TextureRegion(new Texture("Rash_Run_8.png")),
-                new TextureRegion(new Texture("Rash_Run_9.png")),
-                new TextureRegion(new Texture("Rash_Run_10.png")),
-                new TextureRegion(new Texture("Rash_Run_11.png")),
-                new TextureRegion(new Texture("Rash_Run_12.png")),
-                new TextureRegion(new Texture("Rash_Run_13.png")),
-                new TextureRegion(new Texture("Rash_Run_14.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_1.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_2.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_3.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_4.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_5.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_6.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_7.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_8.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_9.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_10.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_11.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_12.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_13.png")),
+                new TextureRegion(new Texture("sapo/Rash_Run_14.png")),
 
         };
         setAnimacaoAndando(new Animation<>(0.1f, framesAndando));
 
         TextureRegion[] framesPulando = {
-                new TextureRegion(new Texture("RashPulando (1).png")),
-                new TextureRegion(new Texture("RashPulando (2).png")),
-                new TextureRegion(new Texture("RashPulando (3).png")),
-                new TextureRegion(new Texture("RashPulando (4).png")),
-                new TextureRegion(new Texture("RashPulando (5).png")),
-                new TextureRegion(new Texture("RashPulando (6).png")),
-                new TextureRegion(new Texture("RashPulando (7).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (1).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (2).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (3).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (4).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (5).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (6).png")),
+                new TextureRegion(new Texture("sapo/RashPulando (7).png")),
 
         };
         setAnimacaoPulando(new Animation<>(0.15f, framesPulando));
 
         TextureRegion[] framesAtacando = {
-                new TextureRegion(new Texture("RushSocando (1).png")),
-                new TextureRegion(new Texture("RushSocando (2).png")),
-                new TextureRegion(new Texture("RushSocando (3).png")),
-                new TextureRegion(new Texture("RushSocando (4).png")),
-                new TextureRegion(new Texture("RushSocando (5).png")),
-                new TextureRegion(new Texture("RushSocando (6).png")),
-                new TextureRegion(new Texture("RushSocando (7).png")),
-                new TextureRegion(new Texture("RushSocando (8).png")),
-                new TextureRegion(new Texture("RushSocando (9).png")),
-                new TextureRegion(new Texture("RushSocando (10).png")),
-                new TextureRegion(new Texture("RushSocando (11).png")),
-                new TextureRegion(new Texture("RushSocando (12).png")),
-                new TextureRegion(new Texture("RushSocando (13).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (1).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (2).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (3).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (4).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (5).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (6).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (7).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (8).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (9).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (10).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (11).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (12).png")),
+                new TextureRegion(new Texture("sapo/RushSocando (13).png")),
 
         };
         setAnimacaoAtacando(new Animation<>(0.06f, framesAtacando));
 
         TextureRegion[] framesApanhando = {
-                new TextureRegion(new Texture("RashApanhando (1).png")),
-                new TextureRegion(new Texture("RashApanhando (2).png")),
-                new TextureRegion(new Texture("RashApanhando (3).png")),
-                new TextureRegion(new Texture("RashApanhando (4).png")),
-                new TextureRegion(new Texture("RashApanhando (5).png")),
-                new TextureRegion(new Texture("RashApanhando (6).png")),
-                new TextureRegion(new Texture("RashApanhando (6).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (1).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (2).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (3).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (4).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (5).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (6).png")),
+                new TextureRegion(new Texture("sapo/RashApanhando (6).png")),
 
         };
         setLevandoDano(new Animation<>(0.1f, framesApanhando));
 
         TextureRegion[] framesMorrendo = {
-                new TextureRegion(new Texture("RashMorrendo (1).png")),
-                new TextureRegion(new Texture("RashMorrendo (2).png")),
-                new TextureRegion(new Texture("RashMorrendo (3).png")),
-                new TextureRegion(new Texture("RashMorrendo (4).png")),
-                new TextureRegion(new Texture("RashMorrendo (5).png")),
-                new TextureRegion(new Texture("RashMorrendo (6).png")),
-                new TextureRegion(new Texture("RashMorrendo (7).png")),
-                new TextureRegion(new Texture("RashMorrendo (8).png")),
-                new TextureRegion(new Texture("RashMorrendo (9).png")),
-                new TextureRegion(new Texture("RashMorrendo (10).png")),
-                new TextureRegion(new Texture("RashMorrendo (11).png")),
-                new TextureRegion(new Texture("RashMorrendo (12).png")),
-                new TextureRegion(new Texture("RashMorrendo (13).png")),
-                new TextureRegion(new Texture("RashMorrendo (14).png")),
-                new TextureRegion(new Texture("RashMorrendo (15).png")),
-                new TextureRegion(new Texture("RashMorrendo (16).png")),
-                new TextureRegion(new Texture("RashMorrendo (17).png")),
-                new TextureRegion(new Texture("RashMorrendo (18).png")),
-                new TextureRegion(new Texture("RashMorrendo (19).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (1).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (2).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (3).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (4).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (5).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (6).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (7).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (8).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (9).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (10).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (11).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (12).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (13).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (14).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (15).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (16).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (17).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (18).png")),
+                new TextureRegion(new Texture("sapo/RashMorrendo (19).png")),
 
         };
         setMorrendo(new Animation<>(0.12f, framesMorrendo));
@@ -290,7 +290,7 @@ public class Jogador extends EntidadeAnimada {
     }
 
     public Jogador(float posicaoX, float posicaoY, float altura, float largura) {
-        super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("RashNeutro.png")));
+        super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("sapo/RashNeutro.png")));
         this.vidaJogador = 100;
         this.pontos = 0;
         this.estaNoChao = true;
