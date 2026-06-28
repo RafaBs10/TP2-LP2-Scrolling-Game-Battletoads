@@ -183,7 +183,7 @@ public class Jogador extends EntidadeAnimada {
             estaTomandoDano = false;
         }
 
-        if (!estaAtacando && !estaTomandoDano && getEstado()!=EstadoEntidade.MORTO) {
+        if (!estaAtacando && !estaTomandoDano && getEstado() != EstadoEntidade.MORTO) {
             if (Gdx.input.isKeyPressed(Keys.A)) {
                 setPosicaoX(getPosicaoX() - VELOCIDADEANDANDO * deltaTime);
                 jogadorMoveu = true;
@@ -204,7 +204,7 @@ public class Jogador extends EntidadeAnimada {
 
         if ((getEstado() != EstadoEntidade.ATACANDO || animacaoAtacandoTerminou())
                 && (getEstado() != EstadoEntidade.LEVANDO_DANO || animacaoLevandoDanoTerminou())
-            && getEstado() != EstadoEntidade.MORTO) {
+                && getEstado() != EstadoEntidade.MORTO) {
             if (estaNoChao == false) {
                 setEstado(EstadoEntidade.PULANDO);
             } else if (jogadorMoveu) {
@@ -220,7 +220,8 @@ public class Jogador extends EntidadeAnimada {
 
         if (Gdx.input.isKeyJustPressed(Keys.L)) {
             levarDano(10); // teste do dano
-        }   if (Gdx.input.isKeyJustPressed(Keys.M)) {
+        }
+        if (Gdx.input.isKeyJustPressed(Keys.M)) {
             setEstado(EstadoEntidade.MORTO);// teste de morte
         }
 
@@ -264,6 +265,10 @@ public class Jogador extends EntidadeAnimada {
                 setEstado(EstadoEntidade.NEUTRO);
             }
         }
+    }
+
+    public void adicionarPontos(int quantidade) {
+        pontos += quantidade;
     }
 
     public void levarDano(int dano) {

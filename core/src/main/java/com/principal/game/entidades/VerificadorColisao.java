@@ -1,8 +1,10 @@
 package com.principal.game.entidades;
+
 import java.util.List;
 import java.util.ListIterator;
+
 public class VerificadorColisao {
-        public void verificarColisoesEntreTodos(List<Entidade> entidades) {
+    public void verificarColisoesEntreTodos(List<Entidade> entidades) {
         ListIterator<Entidade> iteradorA = entidades.listIterator();
 
         while (iteradorA.hasNext()) {

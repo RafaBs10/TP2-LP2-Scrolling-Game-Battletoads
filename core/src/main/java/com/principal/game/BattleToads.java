@@ -9,8 +9,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.principal.game.entidades.Entidade;
+import com.principal.game.entidades.GerenciadorInimigos;
 import com.principal.game.entidades.Jogador;
-import com.principal.game.entidades.Ratao;
 import com.principal.game.visual.Hud;
 import com.principal.game.visual.MenuPrincipal;
 import com.principal.game.visual.TelaGameOver;
@@ -21,8 +21,7 @@ public class BattleToads extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture mapa;
     private Jogador jogador;
-    private Ratao inimigo;
-    private boolean jogadorMorreu;
+    private GerenciadorInimigos gerenciadorInimigos;
     private Hud hud;
     private MenuPrincipal menu;
     private TelaGameOver telaover;
@@ -32,7 +31,6 @@ public class BattleToads extends ApplicationAdapter {
     private boolean naTelaVitoria = false;
     private VerificadorColisao Gerenciador;
     private List<Entidade> Entidades;
-
     private OrthographicCamera camera;
 
     private static final float LARGURA_MAPA = 3000f;
@@ -46,32 +44,26 @@ public class BattleToads extends ApplicationAdapter {
         mapa = new Texture("mapa.jpg");
 
         jogador = new Jogador(0, 96, 50, 80);
-
         hud = new Hud(jogador);
         menu = new MenuPrincipal();
         telaover = new TelaGameOver();
         telavitoria = new TelaVitoria();
 
-        inimigo = new Ratao(200, 96, 60, 40, null);
-        inimigo.definirAlvo(jogador);
+        gerenciadorInimigos = new GerenciadorInimigos(jogador);
+        gerenciadorInimigos.spawnFase(1);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
         camera.zoom = 0.5f;
 
-        // sempre inicia jogo zerado
         reiniciarJogo();
-        Entidades.add(inimigo);
-        Entidades.add(jogador);
     }
 
     @Override
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-        // verifica se a tela de menu e true, no momento q clicam no teclado ela deixa
-        // de ser true e entra no else, assim iniciando o jogo
-        if (naTelaDeMenu == true) {
+        if (naTelaDeMenu) {
             batch.begin();
             menu.desenhar(batch);
             batch.end();
@@ -80,7 +72,6 @@ public class BattleToads extends ApplicationAdapter {
                 naTelaDeMenu = false;
             }
         } else if (jogador.jogadorMorreu()) {
-
             batch.begin();
             telaover.desenhar(batch);
             batch.end();
@@ -91,7 +82,7 @@ public class BattleToads extends ApplicationAdapter {
                 naTelaDeMenu = true;
             }
 
-        } else if (naTelaVitoria == true) {
+        } else if (naTelaVitoria) {
             batch.begin();
             telavitoria.desenhar(batch);
             batch.end();
@@ -103,8 +94,6 @@ public class BattleToads extends ApplicationAdapter {
             }
 
         } else {
-
-            // usando o k para testar a tela de over
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.K)) {
                 naTelaGameOver = true;
             }
@@ -115,24 +104,22 @@ public class BattleToads extends ApplicationAdapter {
 
             if (!jogador.jogadorMorreu()) {
                 jogador.atualizar(Gdx.graphics.getDeltaTime());
-                inimigo.atualizar(Gdx.graphics.getDeltaTime());
+                gerenciadorInimigos.atualizar(Gdx.graphics.getDeltaTime());
+                gerenciadorInimigos.removerMortos();
             }
 
             camera.zoom = 1f;
 
-            float larguraVisivel = camera.viewportWidth * camera.zoom; // ve quantos pixels do mundo a câmera está
-                                                                       // mostrando na horizontal, considerando o zoom
+            float larguraVisivel = camera.viewportWidth * camera.zoom;
             float metadeLarguraVisivel = larguraVisivel / 2f;
 
             float alvoX = jogador.getPosicaoX() + jogador.getLargura() / 2;
             float novaPosX = Math.max(alvoX, metadeLarguraVisivel);
 
-            novaPosX = Math.min(novaPosX, LARGURA_MAPA - metadeLarguraVisivel); // impede a câmera de passar da borda
-                                                                                // direita do mapa
+            novaPosX = Math.min(novaPosX, LARGURA_MAPA - metadeLarguraVisivel);
 
             camera.position.set(novaPosX, 240, 0);
-
-            camera.update(); // recalcula a matriz da câmera com a nova zoom definidos acima
+            camera.update();
 
             batch.setProjectionMatrix(camera.combined);
 
@@ -140,28 +127,22 @@ public class BattleToads extends ApplicationAdapter {
             batch.draw(mapa, 0, 0, LARGURA_MAPA, ALTURA_MAPA);
 
             jogador.desenhar(batch);
-            inimigo.desenhar(batch);
+            gerenciadorInimigos.desenhar(batch);
             hud.desenhar(batch);
 
             batch.end();
+
+            gerenciadorInimigos.montarListaParaColisao(Entidades);
+            Gerenciador.verificarColisoesEntreTodos(Entidades);
         }
-
-        Gerenciador.verificarColisoesEntreTodos(Entidades);
-
     }
 
-    // metodo pra reiniciar o jogo direito, se nao vai ficar com os mesmos stats
     public void reiniciarJogo() {
         jogador = new Jogador(0, 96, 50, 80);
-
-        // reinicia inimigo pra nao ficar no mesmo lugar q ele tava quando o
-        // player,ganhou o perdeu o jogo
-        inimigo = new Ratao(200, 96, 60, 40, null);
-        inimigo.definirAlvo(jogador);
-
+        gerenciadorInimigos.trocarJogador(jogador);
+        gerenciadorInimigos.spawnFase(1);
         hud = new Hud(jogador);
 
-        // reseta a camera
         camera.zoom = 0.5f;
         camera.position.set(400, 240, 0);
         camera.update();

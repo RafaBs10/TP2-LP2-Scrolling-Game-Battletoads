@@ -1,0 +1,45 @@
+package com.principal.game.entidades;
+
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+public class Item extends Entidade {
+    private int tipo;
+    private EstadoEntidade estado;
+
+    public Item(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int tipo) {
+        super(posicaoX, posicaoY, altura, largura, textura);
+        this.tipo = tipo;
+        this.estado = EstadoEntidade.NEUTRO;
+    }
+
+    @Override
+    public void atualizar(float deltaTime) {
+    }
+
+    @Override
+    public void desenhar(SpriteBatch batch) {
+        if (getTextura() != null) {
+            batch.draw(getTextura(), getPosicaoX(), getPosicaoY(), getLargura(), getAltura());
+        }
+    }
+
+    @Override
+    public void aoColidir(Entidade outraEntidade) {
+        if (outraEntidade instanceof Jogador) {
+            Jogador jogador = (Jogador) outraEntidade;
+            if (this.tipo == 1) {
+                jogador.adicionarPontos(100);
+            }
+            this.setEstado(EstadoEntidade.MORTO);
+        }
+    }
+
+    public EstadoEntidade getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoEntidade estado) {
+        this.estado = estado;
+    }
+}

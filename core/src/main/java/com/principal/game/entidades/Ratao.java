@@ -124,11 +124,13 @@ public class Ratao extends Inimigo {
     @Override
     public void desenhar(SpriteBatch batch) {
         TextureRegion frame = getFrameAtual();
+        boolean viraEsquerda;
 
-        boolean viraEsquerda = (getEstado() == EstadoEntidade.PERSEGUINDOJOGADOR)
-                ? olhandoEsquerda
-                : velocidadeX < 0;
-
+        if (getEstado() == EstadoEntidade.PERSEGUINDOJOGADOR) {
+            viraEsquerda = olhandoEsquerda;
+        } else {
+            viraEsquerda = velocidadeX < 0;
+        }
         if (viraEsquerda) {
             if (!frame.isFlipX())
                 frame.flip(true, false);

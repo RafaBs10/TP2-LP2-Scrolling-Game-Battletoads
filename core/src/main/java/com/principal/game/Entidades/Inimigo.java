@@ -1,6 +1,5 @@
 package com.principal.game.entidades;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public abstract class Inimigo extends EntidadeAnimada {
@@ -9,7 +8,7 @@ public abstract class Inimigo extends EntidadeAnimada {
 
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
             int pontosPorDerrota) {
-        super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("Hedgear_NewIdle_01_x02.png")));
+        super(posicaoX, posicaoY, altura, largura, textura);
         this.vida = vida;
         this.pontosPorDerrota = pontosPorDerrota;
     }
@@ -26,7 +25,6 @@ public abstract class Inimigo extends EntidadeAnimada {
         return vida;
     }
 
-    // comendo uma pipoquinha com ropa de dormir assintindo a novela a novela
     public int getPontosPorDerrota() {
         return pontosPorDerrota;
     }
