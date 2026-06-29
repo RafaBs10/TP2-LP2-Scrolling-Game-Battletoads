@@ -17,7 +17,6 @@ public class Ratao extends Inimigo {
     private float tempoAteProximoAtaque;
     private static final float TEMPO_ENTRE_ATAQUES = 0.5f;
 
-
     public void definirAlvo(Entidade alvo) {
         this.alvo = alvo;
     }
@@ -78,7 +77,7 @@ public class Ratao extends Inimigo {
     @Override
     public void atualizar(float deltaTime) { // qual estado do rato
 
-                if (tempoAteProximoAtaque > 0) {
+        if (tempoAteProximoAtaque > 0) {
             tempoAteProximoAtaque -= deltaTime;
         }
 
@@ -109,16 +108,17 @@ public class Ratao extends Inimigo {
             case PERSEGUINDOJOGADOR:
                 if (alvo != null) {
                     float diferenca = alvo.getPosicaoX() - getPosicaoX();
-                    olhandoEsquerda = diferenca < 0; // atualiza direção
+                    olhandoEsquerda = diferenca < 0;
                     if (Math.abs(diferenca) < velocidadePerseguicao * deltaTime) {
                         setPosicaoX(alvo.getPosicaoX());
                     } else {
-                        // pesquisei e uma maneira para descobrir se é para andar para direita ou
-                        // esquerda é utilizando o signum, que faz com q retorne +1 se for positivo e -1
-                        // se for negativo.
                         float direcao = Math.signum(diferenca);
                         float novissimaPosicaoX = getPosicaoX() + (direcao * velocidadePerseguicao * deltaTime);
                         setPosicaoX(novissimaPosicaoX);
+                    }
+                    // volta para patrulha se jogador sair do alcance
+                    if (Math.abs(diferenca) > RAIO_PERCEPCAO * 1.5f) {
+                        setEstado(EstadoEntidade.PATRULHANDOMAPA);
                     }
                 }
                 break;

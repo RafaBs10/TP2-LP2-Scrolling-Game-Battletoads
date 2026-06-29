@@ -90,8 +90,7 @@ public class GerenciadorInimigos {
             Inimigo inimigo = iteradorInimigos.next();
             if (inimigo.getEstado() == EstadoEntidade.MORTO && inimigo.animacaoMorrendoTerminou()) {
                 jogador.adicionarPontos(inimigo.getPontosPorDerrota());
-                Item novoItem = new Item(inimigo.getPosicaoX(), inimigo.getPosicaoY(), 20, 20, null, 1);
-                itensDropados.add(novoItem);
+                sortearDrop(inimigo.getPosicaoX(), inimigo.getPosicaoY());
                 iteradorInimigos.remove();
             }
         }
@@ -103,6 +102,18 @@ public class GerenciadorInimigos {
                 iteradorItens.remove();
             }
         }
+    }
+
+    private void sortearDrop(float x, float y) {
+        double sorteio = Math.random();
+        if (sorteio < 0.25) {
+            itensDropados.add(new Item(x, y, 20, 20, null, Item.TIPO_PONTOS));
+        } else if (sorteio < 0.35) {
+            itensDropados.add(new Item(x, y, 20, 20, null, Item.TIPO_VIDA));
+        } else if (sorteio < 0.40) {
+            itensDropados.add(new Item(x, y, 20, 20, null, Item.TIPO_KATANA));
+        }
+        // 60% nao dropa nada, nao entra em nenhum if
     }
 
     public void montarListaParaColisao(List<Entidade> lista) {

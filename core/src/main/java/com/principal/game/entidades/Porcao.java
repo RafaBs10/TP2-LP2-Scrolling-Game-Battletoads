@@ -249,6 +249,10 @@ public class Porcao extends Inimigo {
                         float direcao = Math.signum(diferenca);
                         setPosicaoX(getPosicaoX() + (direcao * velocidadePerseguicao * deltaTime));
                     }
+                    // so abandona se o jogador estiver muito longe
+                    if (Math.abs(diferenca) > RAIO_PERCEPCAO * 3f) {
+                        setEstado(EstadoEntidade.PATRULHANDOMAPA);
+                    }
                 }
                 break;
 
