@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 
 public class GerenciadorInimigos {
     private List<Inimigo> inimigos;
@@ -28,7 +29,7 @@ public class GerenciadorInimigos {
     }
 
     public void verificarColisaoComMapa(VerificadorColisao verificador,
-            com.badlogic.gdx.maps.tiled.TiledMapTileLayer camada) {
+            TiledMapTileLayer camada) {
         for (int i = 0; i < inimigos.size(); i++) {
             verificador.verificarColisaoComMapa(inimigos.get(i), camada);
         }

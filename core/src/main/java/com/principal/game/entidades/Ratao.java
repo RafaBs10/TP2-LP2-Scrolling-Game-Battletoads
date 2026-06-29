@@ -14,6 +14,9 @@ public class Ratao extends Inimigo {
                                                      // valo ai
 
     private boolean olhandoEsquerda = false;
+    private float tempoAteProximoAtaque;
+    private static final float TEMPO_ENTRE_ATAQUES = 0.5f;
+
 
     public void definirAlvo(Entidade alvo) {
         this.alvo = alvo;
@@ -74,6 +77,11 @@ public class Ratao extends Inimigo {
 
     @Override
     public void atualizar(float deltaTime) { // qual estado do rato
+
+                if (tempoAteProximoAtaque > 0) {
+            tempoAteProximoAtaque -= deltaTime;
+        }
+
         atualizarAnimacao(deltaTime);
 
         if (getEstado() == EstadoEntidade.MORTO) {
@@ -143,9 +151,10 @@ public class Ratao extends Inimigo {
 
     @Override
     public void aoColidir(Entidade outraEntidade) {
-        if (outraEntidade instanceof Jogador) {
+        if (outraEntidade instanceof Jogador && tempoAteProximoAtaque <= 0) {
             Jogador jogadorAtingido = (Jogador) outraEntidade;
             jogadorAtingido.levarDano(1);
+            tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES;
         }
     }
 }
