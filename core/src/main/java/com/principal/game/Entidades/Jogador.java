@@ -227,12 +227,16 @@ public void restaurarVida(int quantidade) {
             }
         }
 
-        if (Gdx.input.isKeyJustPressed(Keys.J) && getEstado()!= EstadoEntidade.LEVANDO_DANO) {
-            setEstado(EstadoEntidade.ATACANDO);
-            inimigoAlvoDoAtaque = null;
-            danoJaAplicado = false;
-            getAudios().tocarSoco();
-        }
+        if (Gdx.input.isKeyJustPressed(Keys.J)&& !estaAtacando && !estaTomandoDano && getEstado() != EstadoEntidade.MORTO) {
+
+    setEstado(EstadoEntidade.ATACANDO);
+    inimigoAlvoDoAtaque = null;
+    danoJaAplicado = false;
+
+    if (getAudios() != null) {
+        getAudios().tocarSoco();
+    }
+}
 
         if ((getEstado() != EstadoEntidade.ATACANDO || animacaoAtacandoTerminou())
                 && (getEstado() != EstadoEntidade.LEVANDO_DANO || animacaoLevandoDanoTerminou())
@@ -246,8 +250,7 @@ public void restaurarVida(int quantidade) {
             }
         }
 
-        if (Gdx.input.isKeyJustPressed(Keys.SPACE)) {
-
+        if (Gdx.input.isKeyJustPressed(Keys.SPACE) && getEstado()!= EstadoEntidade.MORTO ) {
             pular();
         }
 
