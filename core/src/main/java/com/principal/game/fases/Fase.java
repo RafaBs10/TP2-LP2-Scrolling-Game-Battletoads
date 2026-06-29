@@ -12,6 +12,7 @@ public abstract class Fase {
         this.numeroFase = numeroFase;
         this.nomeFase = nomeFase;
     }
+
     public abstract void atualizar(float deltaTime);
 
     public abstract void desenhar(SpriteBatch batch);

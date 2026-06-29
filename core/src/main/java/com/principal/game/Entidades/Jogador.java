@@ -108,7 +108,6 @@ public class Jogador extends EntidadeAnimada {
 
         };
 
-        
         setAnimacaoPulando(new Animation<>(0.15f, framesPulando));
 
         TextureRegion[] framesAtacando = {
@@ -278,26 +277,26 @@ public class Jogador extends EntidadeAnimada {
     }
 
     @Override
-public void aoTocarChao() {
-    velocidadeVertical = 0;
-    estaNoChao = true;
-
-    if (getEstado() == EstadoEntidade.PULANDO) {
-        setEstado(EstadoEntidade.NEUTRO);
-    }
-}
-
-@Override
-public void aoBaterNoTeto() {
-    if (velocidadeVertical > 0) {
+    public void aoTocarChao() {
         velocidadeVertical = 0;
+        estaNoChao = true;
+
+        if (getEstado() == EstadoEntidade.PULANDO) {
+            setEstado(EstadoEntidade.NEUTRO);
+        }
     }
-}
+
+    @Override
+    public void aoBaterNoTeto() {
+        if (velocidadeVertical > 0) {
+            velocidadeVertical = 0;
+        }
+    }
 
     public Jogador(float posicaoX, float posicaoY, float altura, float largura) {
         super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("sapo/RashNeutro.png")));
         this.vidaJogador = 100;
-        this.pontos = 0;    
+        this.pontos = 0;
         this.gerenciadorDePontos = new GerenciadorDePontos();
         this.estaNoChao = true;
         carregarAnimacoes();

@@ -27,6 +27,13 @@ public class GerenciadorInimigos {
         }
     }
 
+    public void verificarColisaoComMapa(VerificadorColisao verificador,
+            com.badlogic.gdx.maps.tiled.TiledMapTileLayer camada) {
+        for (int i = 0; i < inimigos.size(); i++) {
+            verificador.verificarColisaoComMapa(inimigos.get(i), camada);
+        }
+    }
+
     public void spawnFase(int numFase) {
         inimigos.clear();
         itensDropados.clear();

@@ -22,20 +22,20 @@ public class GerenciadorFases {
     }
 
     public float getPlayerSpawnXAtual() {
-    if (faseAtual == 1) {
-        return faseUm.getPlayerSpawnX();
-    } else {
-        return faseDois.getPlayerSpawnX();
+        if (faseAtual == 1) {
+            return faseUm.getPlayerSpawnX();
+        } else {
+            return faseDois.getPlayerSpawnX();
+        }
     }
-}
 
-public float getPlayerSpawnYAtual() {
-    if (faseAtual == 1) {
-        return faseUm.getPlayerSpawnY();
-    } else {
-        return faseDois.getPlayerSpawnY();
+    public float getPlayerSpawnYAtual() {
+        if (faseAtual == 1) {
+            return faseUm.getPlayerSpawnY();
+        } else {
+            return faseDois.getPlayerSpawnY();
+        }
     }
-}
 
     public void atualizar(float deltaTime) {
         if (faseAtual == 1) {

@@ -73,26 +73,26 @@ public class FaseUm extends Fase {
     }
 
     public float getPlayerSpawnX() {
-    MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
+        MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
 
-    if (objetoSpawn instanceof RectangleMapObject) {
-        Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
-        return retanguloSpawn.x;
+        if (objetoSpawn instanceof RectangleMapObject) {
+            Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
+            return retanguloSpawn.x;
+        }
+
+        return 0;
     }
 
-    return 0;
-}
+    public float getPlayerSpawnY() {
+        MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
 
-public float getPlayerSpawnY() {
-    MapObject objetoSpawn = mapa.getLayers().get("Objetos").getObjects().get("player_spawn");
+        if (objetoSpawn instanceof RectangleMapObject) {
+            Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
+            return retanguloSpawn.y;
+        }
 
-    if (objetoSpawn instanceof RectangleMapObject) {
-        Rectangle retanguloSpawn = ((RectangleMapObject) objetoSpawn).getRectangle();
-        return retanguloSpawn.y;
+        return 128;
     }
-
-    return 128;
-}
 
     @Override
     public void desenhar(SpriteBatch batch) {
