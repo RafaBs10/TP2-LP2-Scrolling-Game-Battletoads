@@ -8,6 +8,7 @@ public abstract class Inimigo extends EntidadeAnimada {
     private float limiteEsquerda;
     private float limiteDireita;
 
+
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
             int pontosPorDerrota) {
         super(posicaoX, posicaoY, altura, largura, textura);
