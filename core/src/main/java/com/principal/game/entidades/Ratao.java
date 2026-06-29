@@ -41,7 +41,7 @@ public class Ratao extends Inimigo {
                 new TextureRegion(new Texture("rato/Hedgear_NewIdle_17_x02.png")),
                 new TextureRegion(new Texture("rato/Hedgear_NewIdle_19_x02.png")),
         };
-        setAnimacaoAndando(new Animation<>(0.1f, framesIdle)); // NEUTRO/parado
+        setanimacaoParado(new Animation<>(0.1f, framesIdle));
 
         TextureRegion[] framesWalk = {
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_01_x03.png")),
@@ -51,7 +51,7 @@ public class Ratao extends Inimigo {
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_13_x03.png")),
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_16_x03.png")),
         };
-        setAnimacaoPulando(new Animation<>(0.1f, framesWalk)); // PATRULHA
+        setAnimacaoAndando(new Animation<>(0.1f, framesWalk)); // PATRULHA
         setAnimacaoAtacando(new Animation<>(0.07f, framesWalk)); // PERSEGUIÇÃO (mais rápido)
 
         TextureRegion[] framesHit = {

@@ -10,6 +10,7 @@ public class EntidadeAnimada extends Entidade {
     private Animation<TextureRegion> animacaoAtacando;
     private Animation<TextureRegion> animacaolevandoDano;
     private Animation<TextureRegion> animacaomorrendo;
+    private Animation<TextureRegion> animacaoParado;
     private float tempoEstado;
     private EstadoEntidade estado;
 
@@ -26,6 +27,10 @@ public class EntidadeAnimada extends Entidade {
             return true; // sem animação cadastrada, ja retorna auto
         }
         return animacaoAtacando.isAnimationFinished(tempoEstado);
+    }
+
+    public void setanimacaoParado(Animation<TextureRegion> parado) {
+        this.animacaoParado = parado;
     }
 
     public void setAnimacaoAndando(Animation<TextureRegion> animacao) {
@@ -55,7 +60,13 @@ public class EntidadeAnimada extends Entidade {
     }
 
     public TextureRegion getFrameAtual() {
-        if (estado == EstadoEntidade.ANDANDO) {
+        if (estado == EstadoEntidade.NEUTRO) {
+            if (animacaoParado != null) {
+                return animacaoParado.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.ANDANDO) {
             if (animacaoAndando != null) {
                 return animacaoAndando.getKeyFrame(tempoEstado, true);
             } else {
@@ -86,14 +97,8 @@ public class EntidadeAnimada extends Entidade {
                 return getTextura();
             }
         } else if (estado == EstadoEntidade.PATRULHANDOMAPA) {
-            if (animacaoPulando != null) { // Walk
-                return animacaoPulando.getKeyFrame(tempoEstado, true);
-            } else {
-                return getTextura();
-            }
-        } else if (estado == EstadoEntidade.PATRULHANDOMAPA) {
-            if (animacaoPulando != null) {
-                return animacaoPulando.getKeyFrame(tempoEstado, true);
+            if (animacaoAndando != null) {
+                return animacaoAndando.getKeyFrame(tempoEstado, true);
             } else {
                 return getTextura();
             }
@@ -106,7 +111,6 @@ public class EntidadeAnimada extends Entidade {
         } else {
             return getTextura();
         }
-
     }
 
     public void atualizarAnimacao(float deltaTime) {

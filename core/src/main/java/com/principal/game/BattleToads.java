@@ -50,7 +50,6 @@ public class BattleToads extends ApplicationAdapter {
         telavitoria = new TelaVitoria();
 
         gerenciadorInimigos = new GerenciadorInimigos(jogador);
-        gerenciadorInimigos.spawnFase(1);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
