@@ -113,7 +113,6 @@ public class GerenciadorInimigos {
         } else if (sorteio < 0.40) {
             itensDropados.add(new Item(x, y, 20, 20, null, Item.TIPO_KATANA));
         }
-        // 60% nao dropa nada, nao entra em nenhum if
     }
 
     public void montarListaParaColisao(List<Entidade> lista) {

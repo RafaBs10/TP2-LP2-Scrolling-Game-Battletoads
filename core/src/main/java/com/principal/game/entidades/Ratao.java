@@ -53,8 +53,31 @@ public class Ratao extends Inimigo {
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_13_x03.png")),
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_16_x03.png")),
         };
-        setAnimacaoAndando(new Animation<>(0.1f, framesWalk)); // PATRULHA
-        setAnimacaoAtacando(new Animation<>(0.07f, framesWalk)); // PERSEGUIÇÃO (mais rápido)
+        setAnimacaoAndando(new Animation<>(0.1f, framesWalk));
+
+        TextureRegion[] framesAtaque = {
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_09_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_11_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_13_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_15_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_17_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_18_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_19_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_20_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_22_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_24_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_26_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_28_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_29_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_31_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_33_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_35_x02.png")),
+        };
+        setAnimacaoAtacando(new Animation<>(0.07f, framesAtaque));
 
         TextureRegion[] framesHit = {
                 new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_01_x02.png")),
@@ -151,17 +174,17 @@ public class Ratao extends Inimigo {
 
     @Override
     public void aoColidir(Entidade outraEntidade) {
-        if (outraEntidade instanceof Jogador ) {
+        if (outraEntidade instanceof Jogador) {
             Jogador jogadorAtingido = (Jogador) outraEntidade;
 
-                    if (jogadorAtingido.getEstado() == EstadoEntidade.ATACANDO) {
-            return;
-        }
-        
-        if (tempoAteProximoAtaque <= 0) {
-            jogadorAtingido.levarDano(1);
-            tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES;
-        }
+            if (jogadorAtingido.getEstado() == EstadoEntidade.ATACANDO) {
+                return;
+            }
+
+            if (tempoAteProximoAtaque <= 0) {
+                jogadorAtingido.levarDano(1);
+                tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES;
+            }
 
         }
     }
