@@ -19,6 +19,8 @@ public class Jogador extends EntidadeAnimada {
     // se esta no chao ou nao, mas coloquei a variavel aqui porque irei usar no
     // futuro.
 
+
+
     private boolean olhandoParaEsquerda;
     private Rectangle hitboxAtaque;
 private static final float ALCANCE_ATAQUE = 60f;
@@ -28,7 +30,6 @@ private static final float ALCANCE_ATAQUE = 60f;
 private boolean temKatana = false;
 private int contadorDanoComKatana = 0;
 
-// Método novo
 public void ativarKatana() {
     temKatana = true;
     contadorDanoComKatana = 0;
@@ -230,6 +231,7 @@ public void restaurarVida(int quantidade) {
             setEstado(EstadoEntidade.ATACANDO);
             inimigoAlvoDoAtaque = null;
             danoJaAplicado = false;
+            getAudios().tocarSoco();
         }
 
         if ((getEstado() != EstadoEntidade.ATACANDO || animacaoAtacandoTerminou())
@@ -245,6 +247,7 @@ public void restaurarVida(int quantidade) {
         }
 
         if (Gdx.input.isKeyJustPressed(Keys.SPACE)) {
+
             pular();
         }
 
@@ -261,6 +264,7 @@ public void restaurarVida(int quantidade) {
         if (estaNoChao == true) {
             velocidadeVertical = 500f;
             estaNoChao = false;
+            getAudios().tocarPulo();
             setEstado(EstadoEntidade.PULANDO);
         }
     }
@@ -296,6 +300,8 @@ public void restaurarVida(int quantidade) {
         vidaJogador = 0;
         setEstado(EstadoEntidade.MORTO);
     }
+
+    getAudios().tocarDano();
     }
 
     public int getVida() {

@@ -107,6 +107,7 @@ public class Ratao extends Inimigo {
         atualizarAnimacao(deltaTime);
 
         if (getEstado() == EstadoEntidade.MORTO) {
+
             return;
         }
 

@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.principal.game.entidades.Entidade;
+import com.principal.game.entidades.GerenciadorAudio;
 import com.principal.game.entidades.GerenciadorInimigos;
 import com.principal.game.entidades.Jogador;
 import com.principal.game.entidades.VerificadorColisao;
@@ -32,6 +33,7 @@ public class BattleToads extends ApplicationAdapter {
     private boolean naTelaVitoria = false;
     private VerificadorColisao gerenciadorColisao;
     private List<Entidade> entidades;
+    private GerenciadorAudio audio;
 
     private OrthographicCamera camera;
 
@@ -43,6 +45,7 @@ public class BattleToads extends ApplicationAdapter {
         batch = new SpriteBatch();
         entidades = new ArrayList<>();
         gerenciadorColisao = new VerificadorColisao();
+        audio = new GerenciadorAudio();
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
