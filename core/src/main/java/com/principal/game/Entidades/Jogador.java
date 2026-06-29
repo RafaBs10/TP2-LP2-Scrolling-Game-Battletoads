@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 import com.principal.game.GerenciadorDePontos;
 import com.badlogic.gdx.Input.Keys;
 
@@ -19,6 +20,27 @@ public class Jogador extends EntidadeAnimada {
     // futuro.
 
     private boolean olhandoParaEsquerda;
+    private Rectangle hitboxAtaque;
+private static final float ALCANCE_ATAQUE = 60f;
+
+
+
+private boolean temKatana = false;
+private int contadorDanoComKatana = 0;
+
+// Método novo
+public void ativarKatana() {
+    temKatana = true;
+    contadorDanoComKatana = 0;
+}
+
+public boolean temKatana() {
+    return temKatana;
+}
+
+public void restaurarVida(int quantidade) {
+    vidaJogador += quantidade;
+}
 
     private float velocidadeVertical;
 
@@ -38,7 +60,7 @@ public class Jogador extends EntidadeAnimada {
                                                                                                        // acabou pra
                                                                                                        // aplicar o dano
             if (inimigoAlvoDoAtaque != null) {
-                inimigoAlvoDoAtaque.levarDano(1);
+                inimigoAlvoDoAtaque.levarDano(40);
 
                 // se o inimigo morreu com esse golpe, soma os pontos dele
                 if (inimigoAlvoDoAtaque.getEstado() == EstadoEntidade.MORTO) {
@@ -204,7 +226,7 @@ public class Jogador extends EntidadeAnimada {
             }
         }
 
-        if (Gdx.input.isKeyJustPressed(Keys.J)) {
+        if (Gdx.input.isKeyJustPressed(Keys.J) && getEstado()!= EstadoEntidade.LEVANDO_DANO) {
             setEstado(EstadoEntidade.ATACANDO);
             inimigoAlvoDoAtaque = null;
             danoJaAplicado = false;
@@ -259,13 +281,21 @@ public class Jogador extends EntidadeAnimada {
     }
 
     public void levarDano(int dano) {
-        this.vidaJogador -= dano;
-        if (vidaJogador > 0) {
-            setEstado(EstadoEntidade.LEVANDO_DANO);
-        } else {
-            vidaJogador = 0;
-            setEstado(EstadoEntidade.MORTO);
+         if (temKatana) {
+        contadorDanoComKatana++;
+        if (contadorDanoComKatana >= 2) {
+            temKatana = false;
+            contadorDanoComKatana = 0;
         }
+        return; 
+    }
+    this.vidaJogador -= dano;
+    if (vidaJogador > 0) {
+        setEstado(EstadoEntidade.LEVANDO_DANO);
+    } else {
+        vidaJogador = 0;
+        setEstado(EstadoEntidade.MORTO);
+    }
     }
 
     public int getVida() {
@@ -293,12 +323,52 @@ public class Jogador extends EntidadeAnimada {
         }
     }
 
+    
+
+    public Rectangle getHitboxAtaque() {
+    float Ataque;
+
+    if (olhandoParaEsquerda) {
+        Ataque = getPosicaoX() - ALCANCE_ATAQUE;
+    } else {
+        Ataque = getPosicaoX() + getLargura();
+    }
+
+    hitboxAtaque.set(Ataque,getPosicaoY(),ALCANCE_ATAQUE,getAltura());
+
+    return hitboxAtaque;
+}
+
+public boolean podeAplicarDano() {
+    if (getEstado() == EstadoEntidade.ATACANDO && danoJaAplicado == false) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+public void aplicarDanoNoInimigo(Inimigo inimigo) {
+    if (podeAplicarDano()) {
+        inimigo.levarDano(10);
+
+        if (inimigo.getEstado() == EstadoEntidade.MORTO) {
+            gerenciadorDePontos.adicionarPontos(inimigo.getPontosPorDerrota());
+            pontos = gerenciadorDePontos.getPontuacao();
+        }
+
+        danoJaAplicado = true;
+    }
+}
+
+    
+
     public Jogador(float posicaoX, float posicaoY, float altura, float largura) {
         super(posicaoX, posicaoY, altura, largura, new TextureRegion(new Texture("sapo/RashNeutro.png")));
         this.vidaJogador = 100;
         this.pontos = 0;
         this.gerenciadorDePontos = new GerenciadorDePontos();
         this.estaNoChao = true;
+        this.hitboxAtaque = new Rectangle();
         carregarAnimacoes();
 
     }

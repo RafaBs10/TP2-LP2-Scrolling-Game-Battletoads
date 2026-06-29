@@ -104,7 +104,11 @@ public class BattleToads extends ApplicationAdapter {
             gerenciadorColisao.verificarColisaoComMapa(jogador, camadaTiles);
             gerenciadorInimigos.verificarColisaoComMapa(gerenciadorColisao, camadaTiles);
             gerenciadorInimigos.montarListaParaColisao(entidades);
+
+
             gerenciadorColisao.verificarColisoesEntreTodos(entidades);
+            gerenciadorColisao.verificarAtaqueDoJogador(jogador, entidades);
+            gerenciadorInimigos.removerMortos();
 
             gerenciadorFases.atualizar(deltaTime);
 
