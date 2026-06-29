@@ -151,10 +151,18 @@ public class Ratao extends Inimigo {
 
     @Override
     public void aoColidir(Entidade outraEntidade) {
-        if (outraEntidade instanceof Jogador && tempoAteProximoAtaque <= 0) {
+        if (outraEntidade instanceof Jogador ) {
             Jogador jogadorAtingido = (Jogador) outraEntidade;
+
+                    if (jogadorAtingido.getEstado() == EstadoEntidade.ATACANDO) {
+            return;
+        }
+        
+        if (tempoAteProximoAtaque <= 0) {
             jogadorAtingido.levarDano(1);
             tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES;
+        }
+
         }
     }
 }

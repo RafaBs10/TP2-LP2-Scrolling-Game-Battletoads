@@ -1,5 +1,6 @@
 package com.principal.game.entidades;
 
+import java.util.Iterator;
 import java.util.List;
 
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
@@ -23,6 +24,34 @@ public class VerificadorColisao {
             }
         }
     }
+
+    public void verificarAtaqueDoJogador(Jogador jogador, List<Entidade> entidades) {
+    if (!jogador.podeAplicarDano()) {
+        return;
+    }
+
+    Rectangle hitboxAtaque = jogador.getHitboxAtaque();
+
+    Iterator<Entidade> iterador = entidades.iterator();
+
+
+
+    
+    while (iterador.hasNext()) {
+        Entidade entidadeAtual = iterador.next();
+
+        if (entidadeAtual instanceof Inimigo) {
+            Inimigo inimigo = (Inimigo) entidadeAtual;
+
+            if (inimigo.getEstado() != EstadoEntidade.MORTO
+                    && hitboxAtaque.overlaps(inimigo.getHitbox())) {
+
+                jogador.aplicarDanoNoInimigo(inimigo);
+                return;
+            }
+        }
+    }
+}
 
     public void verificarColisaoComMapa(Entidade entidade, TiledMapTileLayer camadaTiles) {
 
