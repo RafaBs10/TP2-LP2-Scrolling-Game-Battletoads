@@ -12,17 +12,23 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.principal.game.entidades.Entidade;
 import com.principal.game.entidades.EstadoEntidade;
 import com.principal.game.entidades.Jogador;
-import com.principal.game.entidades.Ratao;
 import com.principal.game.entidades.VerificadorColisao;
 import com.principal.game.visual.Hud;
 import com.principal.game.visual.MenuPrincipal;
 import com.principal.game.visual.TelaGameOver;
+import com.principal.game.entidades.GerenciadorInimigos;
+import com.principal.game.entidades.Jogador;
+import com.principal.game.visual.Hud;
+import com.principal.game.visual.MenuPrincipal;
+import com.principal.game.visual.TelaGameOver;
+import com.principal.game.visual.TelaVitoria;
+import com.principal.game.entidades.VerificadorColisao;
 
 public class BattleToads extends ApplicationAdapter {
 
     private SpriteBatch batch;
     private Jogador jogador;
-    private Ratao inimigo;
+    private GerenciadorInimigos gerenciadorInimigos;
     private Hud hud;
     private MenuPrincipal menu;
     private TelaGameOver telaover;
@@ -32,6 +38,10 @@ public class BattleToads extends ApplicationAdapter {
     private VerificadorColisao gerenciadorColisao;
     private List<Entidade> entidades;
 
+    private boolean naTelaGameOver = false;
+    private boolean naTelaVitoria = false;
+    private VerificadorColisao Gerenciador;
+    private List<Entidade> Entidades;
     private OrthographicCamera camera;
 
     private static final float LARGURA_MAPA = 70 * 64f;
@@ -46,11 +56,19 @@ public class BattleToads extends ApplicationAdapter {
         //mapa = new Texture("mapa.jpg");
 
         jogador = new Jogador(0, 96, 50, 80);
-
-        inimigo = new Ratao(200, 96, 0, 0, null);
-        inimigo.definirAlvo(jogador);
         entidades = new ArrayList<>();
         gerenciadorColisao = new VerificadorColisao();
+        Entidades = new ArrayList<>();
+        Gerenciador = new VerificadorColisao();
+        mapa = new Texture("mapas/mapa.jpg");
+
+        jogador = new Jogador(0, 96, 50, 80);
+        hud = new Hud(jogador);
+        menu = new MenuPrincipal();
+        telaover = new TelaGameOver();
+        telavitoria = new TelaVitoria();
+
+        gerenciadorInimigos = new GerenciadorInimigos(jogador);
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
@@ -82,6 +100,18 @@ public class BattleToads extends ApplicationAdapter {
 
             if (telaover.deveReiniciar()) {
                 reiniciarJogo();
+                naTelaGameOver = false;
+                naTelaDeMenu = true;
+            }
+
+        } else if (naTelaVitoria) {
+            batch.begin();
+            telavitoria.desenhar(batch);
+            batch.end();
+
+            if (telavitoria.deveVoltarAoMenu()) {
+                reiniciarJogo();
+                naTelaVitoria = false;
                 naTelaDeMenu = true;
             }
 
@@ -103,21 +133,44 @@ public class BattleToads extends ApplicationAdapter {
                 reiniciarJogo();
                 naTelaDeMenu = true;
                 return;
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.K)) {
+                naTelaGameOver = true;
             }
 
             atualizarCamera();
 
             gerenciadorFases.renderizarMapa(camera.combined);
+            if (!jogador.jogadorMorreu()) {
+                jogador.atualizar(Gdx.graphics.getDeltaTime());
+                gerenciadorInimigos.atualizar(Gdx.graphics.getDeltaTime());
+                gerenciadorInimigos.removerMortos();
+            }
+
+            camera.zoom = 1f;
+
+            float larguraVisivel = camera.viewportWidth * camera.zoom;
+            float metadeLarguraVisivel = larguraVisivel / 2f;
+
+            float alvoX = jogador.getPosicaoX() + jogador.getLargura() / 2;
+            float novaPosX = Math.max(alvoX, metadeLarguraVisivel);
+
+            novaPosX = Math.min(novaPosX, LARGURA_MAPA - metadeLarguraVisivel);
+
+            camera.position.set(novaPosX, 240, 0);
+            camera.update();
 
             batch.setProjectionMatrix(camera.combined);
             batch.begin();
 
             jogador.desenhar(batch);
-            inimigo.desenhar(batch);
+            gerenciadorInimigos.desenhar(batch);
             hud.desenhar(batch);
             gerenciadorFases.desenhar(batch);
 
             batch.end();
+
+            gerenciadorInimigos.montarListaParaColisao(Entidades);
+            Gerenciador.verificarColisoesEntreTodos(Entidades);
         }
     }
 
@@ -173,6 +226,15 @@ public class BattleToads extends ApplicationAdapter {
     camera.zoom = 0.5f;
     camera.position.set(400, 240, 0);
     camera.update();
+    public void reiniciarJogo() {
+        jogador = new Jogador(0, 96, 50, 80);
+        gerenciadorInimigos.trocarJogador(jogador);
+        gerenciadorInimigos.spawnFase(1);
+        hud = new Hud(jogador);
+
+        camera.zoom = 0.5f;
+        camera.position.set(400, 240, 0);
+        camera.update();
     }
 
     @Override

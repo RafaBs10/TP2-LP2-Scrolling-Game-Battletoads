@@ -70,28 +70,27 @@ public class VerificadorColisao {
         }
     }
 
-private boolean tileEhSolido(int idTile) {
-    if (idTile >= 9 && idTile <= 16) {
-        return true;
+    private boolean tileEhSolido(int idTile) {
+        if (idTile >= 9 && idTile <= 16) {
+            return true;
 
-    } else if (idTile == 18 || idTile == 19 || idTile == 20) {
-        return true;
+        } else if (idTile == 18 || idTile == 19 || idTile == 20) {
+            return true;
 
-    } else if (idTile == 43 || idTile == 45) {
-        return true;
+        } else if (idTile == 43 || idTile == 45) {
+            return true;
 
-    } else {
-        return false;
+        } else {
+            return false;
+        }
     }
-}
 
     private Rectangle criarRetanguloDoTile(int x, int y) {
         return new Rectangle(
                 x * TAMANHO_TILE,
                 y * TAMANHO_TILE,
                 TAMANHO_TILE,
-                TAMANHO_TILE
-        );
+                TAMANHO_TILE);
     }
 
     private void resolverSobreposicao(Entidade entidade, Rectangle hitboxEntidade, Rectangle retanguloTile) {

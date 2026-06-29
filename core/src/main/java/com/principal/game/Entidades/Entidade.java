@@ -1,4 +1,5 @@
 package com.principal.game.entidades;
+
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -58,6 +59,7 @@ public abstract class Entidade {
     public float getPosicaoX() {
         return posicaoX;
     }
+
     public void setPosicaoX(float posicaoX) {
         this.posicaoX = posicaoX;
         atualizarHitbox();
@@ -86,7 +88,5 @@ public abstract class Entidade {
     public Rectangle getHitbox() {
         return hitbox;
     }
-
-
 
 }

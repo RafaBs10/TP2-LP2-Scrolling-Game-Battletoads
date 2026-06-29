@@ -1,5 +1,7 @@
 package com.principal.game.entidades;
 
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -8,8 +10,10 @@ public class Ratao extends Inimigo {
     private float velocidadeX;
     private float velocidadePerseguicao;
     private Entidade alvo;
-    private static final float RAIO_PERCEPCAO = 150f; // Se tiver mt roubado com a IA achando inimigo rapido, muda esse
-                                                      // valo ai
+    private static final float RAIO_PERCEPCAO = 80f; // Se tiver mt roubado com a IA achando inimigo rapido, muda esse
+                                                     // valo ai
+
+    private boolean olhandoEsquerda = false;
 
     public void definirAlvo(Entidade alvo) {
         this.alvo = alvo;
@@ -20,24 +24,84 @@ public class Ratao extends Inimigo {
         setEstado(EstadoEntidade.PATRULHANDOMAPA);
         this.velocidadeX = 100f; // Velocidade base de patrulha
         this.velocidadePerseguicao = 200f; // Velocidade fixa dobrada para perseguição
+        carregarAnimacoes();
     }
 
     @Override
-    public void atualizar(float deltaTime) { // qual estado do toad
+    public void carregarAnimacoes() {
+        TextureRegion[] framesIdle = {
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_09_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_11_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_13_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_15_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_17_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewIdle_19_x02.png")),
+        };
+        setanimacaoParado(new Animation<>(0.1f, framesIdle));
+
+        TextureRegion[] framesWalk = {
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_01_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_04_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_07_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_10_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_13_x03.png")),
+                new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_16_x03.png")),
+        };
+        setAnimacaoAndando(new Animation<>(0.1f, framesWalk)); // PATRULHA
+        setAnimacaoAtacando(new Animation<>(0.07f, framesWalk)); // PERSEGUIÇÃO (mais rápido)
+
+        TextureRegion[] framesHit = {
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_09_x02.png")),
+        };
+        setLevandoDano(new Animation<>(0.1f, framesHit));
+
+        TextureRegion[] framesMorto = {
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_01_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_03_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_05_X2.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Into_KnockDown_07_X2.png")),
+        };
+        setMorrendo(new Animation<>(0.15f, framesMorto));
+    }
+
+    @Override
+    public void atualizar(float deltaTime) { // qual estado do rato
+        atualizarAnimacao(deltaTime);
+
+        if (getEstado() == EstadoEntidade.MORTO) {
+            return;
+        }
+
+        if (getEstado() == EstadoEntidade.LEVANDO_DANO && !animacaoLevandoDanoTerminou()) {
+            return;
+        }
+
         switch (getEstado()) {
             case PATRULHANDOMAPA:
-                float novaPosicaoX = getPosicaoX() + (this.velocidadeX * deltaTime);
-                setPosicaoX(novaPosicaoX);
+                setPosicaoX(getPosicaoX() + (velocidadeX * deltaTime));
+                // inverte direção ao bater nos limites
+                if (getPosicaoX() >= getLimiteDireita() || getPosicaoX() <= getLimiteEsquerda()) {
+                    velocidadeX = -velocidadeX;
+                }
                 // mathabs é pra ignorar o valor do resultado da operação, porque se for
                 // negativo o resultado nao vai entrar na condição
                 if (alvo != null && Math.abs(getPosicaoX() - alvo.getPosicaoX()) <= RAIO_PERCEPCAO) {
-                    this.setEstado(EstadoEntidade.PERSEGUINDOJOGADOR);
+                    setEstado(EstadoEntidade.PERSEGUINDOJOGADOR);
                 }
                 break;
 
             case PERSEGUINDOJOGADOR:
                 if (alvo != null) {
                     float diferenca = alvo.getPosicaoX() - getPosicaoX();
+                    olhandoEsquerda = diferenca < 0; // atualiza direção
                     if (Math.abs(diferenca) < velocidadePerseguicao * deltaTime) {
                         setPosicaoX(alvo.getPosicaoX());
                     } else {
@@ -58,7 +122,23 @@ public class Ratao extends Inimigo {
 
     @Override
     public void desenhar(SpriteBatch batch) {
-        batch.draw(getTextura(), getPosicaoX(), getPosicaoY(), getLargura(), getAltura());
+        TextureRegion frame = getFrameAtual();
+        boolean viraEsquerda;
+
+        if (getEstado() == EstadoEntidade.PERSEGUINDOJOGADOR) {
+            viraEsquerda = olhandoEsquerda;
+        } else {
+            viraEsquerda = velocidadeX < 0;
+        }
+        if (viraEsquerda) {
+            if (!frame.isFlipX())
+                frame.flip(true, false);
+        } else {
+            if (frame.isFlipX())
+                frame.flip(true, false);
+        }
+
+        batch.draw(frame, getPosicaoX(), getPosicaoY(), getLargura(), getAltura());
     }
 
     @Override

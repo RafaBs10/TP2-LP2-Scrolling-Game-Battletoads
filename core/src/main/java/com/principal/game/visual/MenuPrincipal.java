@@ -14,42 +14,37 @@ public class MenuPrincipal {
     Texture imagemfundo;
     BitmapFont carimbamenu;
 
-    
-    //contrustor do menu
+    // contrustor do menu
     public MenuPrincipal() {
 
         cameramenu = new OrthographicCamera();
-        cameramenu.setToOrtho(false, 800,480);
+        cameramenu.setToOrtho(false, 800, 480);
         carimbamenu = new BitmapFont();
-        imagemfundo = new Texture("battletoadsfundomenu.png");
+        imagemfundo = new Texture("telas/battletoadsfundomenu.png");
 
     }
 
-
-    //desenhador das coisas do menu
+    // desenhador das coisas do menu
     public void desenhar(SpriteBatch batch) {
 
         batch.setProjectionMatrix(cameramenu.combined);
-        
+
         batch.draw(imagemfundo, 0, 0, 800, 480);
-        carimbamenu.draw(batch, "APERTE ESPACO PARA JOGAR ", 290, 150);   
+        carimbamenu.draw(batch, "APERTE ESPACO PARA JOGAR ", 290, 150);
         carimbamenu.setColor(Color.GREEN);
-            
 
     }
 
-
-    //verificador se o player apertou space
+    // verificador se o player apertou space
     public boolean deveIniciarJogo() {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
             return true;
         }
-        return false; 
+        return false;
     }
 
-
-    //tira a galera toda do menu
+    // tira a galera toda do menu
     public void dispose() {
 
         carimbamenu.dispose();

@@ -10,13 +10,11 @@ public class EntidadeAnimada extends Entidade {
     private Animation<TextureRegion> animacaoAtacando;
     private Animation<TextureRegion> animacaolevandoDano;
     private Animation<TextureRegion> animacaomorrendo;
+    private Animation<TextureRegion> animacaoParado;
     private float tempoEstado;
     private EstadoEntidade estado;
 
-
-
-
-     public void setLevandoDano(Animation<TextureRegion> levandoDano) {
+    public void setLevandoDano(Animation<TextureRegion> levandoDano) {
         this.animacaolevandoDano = levandoDano;
     }
 
@@ -25,13 +23,17 @@ public class EntidadeAnimada extends Entidade {
     }
 
     public boolean animacaoAtacandoTerminou() {
-    if (animacaoAtacando == null) {
-        return true; // sem animação cadastrada, ja retorna auto
+        if (animacaoAtacando == null) {
+            return true; // sem animação cadastrada, ja retorna auto
+        }
+        return animacaoAtacando.isAnimationFinished(tempoEstado);
     }
-    return animacaoAtacando.isAnimationFinished(tempoEstado);
-}
 
-  public void setAnimacaoAndando(Animation<TextureRegion> animacao) {
+    public void setanimacaoParado(Animation<TextureRegion> parado) {
+        this.animacaoParado = parado;
+    }
+
+    public void setAnimacaoAndando(Animation<TextureRegion> animacao) {
         this.animacaoAndando = animacao;
     }
 
@@ -43,69 +45,81 @@ public class EntidadeAnimada extends Entidade {
         this.animacaoAtacando = animacao;
     }
 
-     public boolean animacaoLevandoDanoTerminou() {
-    if (animacaolevandoDano == null) {
-        return true;
+    public boolean animacaoLevandoDanoTerminou() {
+        if (animacaolevandoDano == null) {
+            return true;
+        }
+        return animacaolevandoDano.isAnimationFinished(tempoEstado);
     }
-    return animacaolevandoDano.isAnimationFinished(tempoEstado);
-}
 
-
-public boolean animacaoMorrendoTerminou() {
-    if (animacaomorrendo == null) {
-        return true;
+    public boolean animacaoMorrendoTerminou() {
+        if (animacaomorrendo == null) {
+            return true;
+        }
+        return animacaomorrendo.isAnimationFinished(tempoEstado);
     }
-    return animacaomorrendo.isAnimationFinished(tempoEstado);
-}
-
-
 
     public TextureRegion getFrameAtual() {
-    if (estado == EstadoEntidade.ANDANDO) {
-        if (animacaoAndando != null) {
-            return animacaoAndando.getKeyFrame(tempoEstado, true);
+        if (estado == EstadoEntidade.NEUTRO) {
+            if (animacaoParado != null) {
+                return animacaoParado.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.ANDANDO) {
+            if (animacaoAndando != null) {
+                return animacaoAndando.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.PULANDO) {
+            if (animacaoPulando != null) {
+                return animacaoPulando.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.ATACANDO) {
+            if (animacaoAtacando != null) {
+                return animacaoAtacando.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.LEVANDO_DANO) {
+            if (animacaolevandoDano != null) {
+                return animacaolevandoDano.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.MORTO) {
+            if (animacaomorrendo != null) {
+                return animacaomorrendo.getKeyFrame(tempoEstado, false);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.PATRULHANDOMAPA) {
+            if (animacaoAndando != null) {
+                return animacaoAndando.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
+        } else if (estado == EstadoEntidade.PERSEGUINDOJOGADOR) {
+            if (animacaoAtacando != null) {
+                return animacaoAtacando.getKeyFrame(tempoEstado, true);
+            } else {
+                return getTextura();
+            }
         } else {
             return getTextura();
         }
-    } else if (estado == EstadoEntidade.PULANDO) {
-        if (animacaoPulando != null) {
-            return animacaoPulando.getKeyFrame(tempoEstado, true);
-        } else {
-            return getTextura();
-        }
-    } else if (estado == EstadoEntidade.ATACANDO) {
-        if (animacaoAtacando != null) {
-            return animacaoAtacando.getKeyFrame(tempoEstado, true);
-        } else {
-            return getTextura();
-        }
-    } else if (estado == EstadoEntidade.LEVANDO_DANO) {
-        if (animacaolevandoDano != null) {
-            return animacaolevandoDano.getKeyFrame(tempoEstado, true);
-        } else {
-            return getTextura();
-        }
-    } else if (estado == EstadoEntidade.MORTO) {
-        if (animacaomorrendo != null) {
-            return animacaomorrendo.getKeyFrame(tempoEstado, false);
-        } else {
-            return getTextura();
-        }
-    } else {
-        return getTextura();
     }
-}
 
-  public void atualizarAnimacao(float deltaTime) {
+    public void atualizarAnimacao(float deltaTime) {
         tempoEstado += deltaTime;
     }
 
-public void carregarAnimacoes(){
+    public void carregarAnimacoes() {
 
     }
-
-
-
 
     public EntidadeAnimada(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
         super(posicaoX, posicaoY, altura, largura, textura);
@@ -132,10 +146,8 @@ public void carregarAnimacoes(){
         this.estado = estado;
     }
 
-    
     public EstadoEntidade getEstado() {
         return estado;
     }
-
 
 }
