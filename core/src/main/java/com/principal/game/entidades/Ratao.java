@@ -17,7 +17,6 @@ public class Ratao extends Inimigo {
     private float tempoAteProximoAtaque;
     private static final float TEMPO_ENTRE_ATAQUES = 0.5f;
 
-
     public void definirAlvo(Entidade alvo) {
         this.alvo = alvo;
     }
@@ -54,8 +53,31 @@ public class Ratao extends Inimigo {
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_13_x03.png")),
                 new TextureRegion(new Texture("rato/Hedgear_NewForwardWalk_16_x03.png")),
         };
-        setAnimacaoAndando(new Animation<>(0.1f, framesWalk)); // PATRULHA
-        setAnimacaoAtacando(new Animation<>(0.07f, framesWalk)); // PERSEGUIÇÃO (mais rápido)
+        setAnimacaoAndando(new Animation<>(0.1f, framesWalk));
+
+        TextureRegion[] framesAtaque = {
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_01_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_03_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_05_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_07_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_09_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_11_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_13_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_15_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_17_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_18_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_19_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_20_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_22_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_24_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_26_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_28_x01.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_29_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_31_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_33_x02.png")),
+                new TextureRegion(new Texture("rato/Hedgear_Attack_Chop_35_x02.png")),
+        };
+        setAnimacaoAtacando(new Animation<>(0.07f, framesAtaque));
 
         TextureRegion[] framesHit = {
                 new TextureRegion(new Texture("rato/Hedgear_Hit_Right_to_Dazed_01_x02.png")),
@@ -78,7 +100,7 @@ public class Ratao extends Inimigo {
     @Override
     public void atualizar(float deltaTime) { // qual estado do rato
 
-                if (tempoAteProximoAtaque > 0) {
+        if (tempoAteProximoAtaque > 0) {
             tempoAteProximoAtaque -= deltaTime;
         }
 
@@ -110,16 +132,17 @@ public class Ratao extends Inimigo {
             case PERSEGUINDOJOGADOR:
                 if (alvo != null) {
                     float diferenca = alvo.getPosicaoX() - getPosicaoX();
-                    olhandoEsquerda = diferenca < 0; // atualiza direção
+                    olhandoEsquerda = diferenca < 0;
                     if (Math.abs(diferenca) < velocidadePerseguicao * deltaTime) {
                         setPosicaoX(alvo.getPosicaoX());
                     } else {
-                        // pesquisei e uma maneira para descobrir se é para andar para direita ou
-                        // esquerda é utilizando o signum, que faz com q retorne +1 se for positivo e -1
-                        // se for negativo.
                         float direcao = Math.signum(diferenca);
                         float novissimaPosicaoX = getPosicaoX() + (direcao * velocidadePerseguicao * deltaTime);
                         setPosicaoX(novissimaPosicaoX);
+                    }
+                    // volta para patrulha se jogador sair do alcance
+                    if (Math.abs(diferenca) > RAIO_PERCEPCAO * 1.5f) {
+                        setEstado(EstadoEntidade.PATRULHANDOMAPA);
                     }
                 }
                 break;
@@ -152,17 +175,17 @@ public class Ratao extends Inimigo {
 
     @Override
     public void aoColidir(Entidade outraEntidade) {
-        if (outraEntidade instanceof Jogador ) {
+        if (outraEntidade instanceof Jogador) {
             Jogador jogadorAtingido = (Jogador) outraEntidade;
 
-                    if (jogadorAtingido.getEstado() == EstadoEntidade.ATACANDO) {
-            return;
-        }
-        
-        if (tempoAteProximoAtaque <= 0) {
-            jogadorAtingido.levarDano(1);
-            tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES;
-        }
+            if (jogadorAtingido.getEstado() == EstadoEntidade.ATACANDO) {
+                return;
+            }
+
+            if (tempoAteProximoAtaque <= 0) {
+                jogadorAtingido.levarDano(1);
+                tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES;
+            }
 
         }
     }

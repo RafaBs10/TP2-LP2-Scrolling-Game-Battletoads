@@ -66,7 +66,64 @@ public class Porcao extends Inimigo {
                 new TextureRegion(new Texture("porco/PorkShank_WalkCycle_37_x02.png")),
         };
         setAnimacaoAndando(new Animation<>(0.1f, framesWalk));
-        setAnimacaoAtacando(new Animation<>(0.07f, framesWalk));
+
+        TextureRegion[] framesAtaque = {
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_01_x01.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_02_x01.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_03_x01.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_04_x01.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_05_x01.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_06_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_08_x03.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_11_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_13_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_15_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_17_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_19_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_21_x03.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_24_x01.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_25_x02.png")),
+                new TextureRegion(new Texture("porco/Porkshank_4PunchAttack_27_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_29_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_33_x03.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_36_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_40_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_42_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_44_x01.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_45_x01.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_46_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_48_x03.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_51_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_55_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_57_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_59_x03.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_62_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_64_x01.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_65_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_67_x03.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_70_x05.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_75_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_77_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_79_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_81_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_83_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_87_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_89_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_93_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_95_x03.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_98_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_100_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_104_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_106_x06.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_112_x04.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_116_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_118_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_120_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_122_x02.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_124_x01.png")),
+                new TextureRegion(new Texture("porco/PorkShank_4PunchAttack_125_x02.png")),
+        };
+        setAnimacaoAtacando(new Animation<>(0.05f, framesAtaque));
 
         TextureRegion[] framesHit = {
                 new TextureRegion(new Texture("porco/PorkShank_RightHit_01_x02.png")),
@@ -248,6 +305,10 @@ public class Porcao extends Inimigo {
                     } else {
                         float direcao = Math.signum(diferenca);
                         setPosicaoX(getPosicaoX() + (direcao * velocidadePerseguicao * deltaTime));
+                    }
+                    // so abandona se o jogador estiver muito longe
+                    if (Math.abs(diferenca) > RAIO_PERCEPCAO * 3f) {
+                        setEstado(EstadoEntidade.PATRULHANDOMAPA);
                     }
                 }
                 break;

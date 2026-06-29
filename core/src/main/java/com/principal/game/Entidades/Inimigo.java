@@ -31,6 +31,8 @@ public abstract class Inimigo extends EntidadeAnimada {
         if (vida <= 0) {
             vida = 0;
             this.setEstado(EstadoEntidade.MORTO);
+        } else {
+            this.setEstado(EstadoEntidade.LEVANDO_DANO);
         }
     }
 

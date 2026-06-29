@@ -1,9 +1,12 @@
 package com.principal.game.visual;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.principal.game.entidades.Jogador;
 
 public class Hud {
@@ -11,30 +14,38 @@ public class Hud {
     OrthographicCamera cameraexclusiva;
     BitmapFont carimbahud;
     Jogador player;
-    FitViewport vizualização;
+    Texture barraPreta;
 
-    // construtor do hud
     public Hud(Jogador player) {
         cameraexclusiva = new OrthographicCamera();
-        // seta a camera,lente,posicao
         cameraexclusiva.setToOrtho(false, 800, 480);
         carimbahud = new BitmapFont();
-
         this.player = player;
+
+       barraPreta = new Texture(Gdx.files.internal("barra.png"));
     }
 
-    // funcao que desenha o hud
     public void desenhar(SpriteBatch batch) {
-
-        // ajusta as parada para ficar alinhada com a camera
         batch.setProjectionMatrix(cameraexclusiva.combined);
 
-        carimbahud.draw(batch, "Vida: " + player.getVida(), 20, 460);
-        carimbahud.draw(batch, "Pontos: " + player.getPontuacao(), 20, 430);
+        batch.draw(barraPreta, 0, 450);
+
+        carimbahud.draw(batch, String.format("%06d", player.getPontuacao()), 20, 472);
+
+     int coracoes = player.getVida() / 20;
+        String hud = "";
+        for (int i = 0; i < 5; i++) {
+            if (i < coracoes) {
+                hud += "<3 ";
+            } else {
+                hud += "< ";
+            }
+        }
+        carimbahud.draw(batch, hud, 110, 472);
     }
 
     public void dispose() {
         carimbahud.dispose();
+        barraPreta.dispose();
     }
-
 }
