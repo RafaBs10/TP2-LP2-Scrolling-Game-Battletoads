@@ -12,8 +12,8 @@ public class Porcao extends Inimigo {
     private static final float RAIO_PERCEPCAO = 250f;
     private boolean olhandoEsquerda = false;
 
-    public Porcao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
-        super(posicaoX, posicaoY, altura, largura, textura, 5, 150); // 5 de vida, 150 pontos
+    public Porcao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, GerenciadorAudio audio) {
+        super(posicaoX, posicaoY, altura, largura, textura, 5, 150, audio); // 5 de vida, 150 pontos
         setEstado(EstadoEntidade.PATRULHANDOMAPA);
         this.velocidadeX = 120f;
         this.velocidadePerseguicao = 240f;

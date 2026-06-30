@@ -21,8 +21,8 @@ public class Ratao extends Inimigo {
         this.alvo = alvo;
     }
 
-    public Ratao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
-        super(posicaoX, posicaoY, altura, largura, textura, 3, 50);
+    public Ratao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, GerenciadorAudio audio) {
+        super(posicaoX, posicaoY, altura, largura, textura, 3, 50, audio);
         setEstado(EstadoEntidade.PATRULHANDOMAPA);
         this.velocidadeX = 100f; // Velocidade base de patrulha
         this.velocidadePerseguicao = 200f; // Velocidade fixa dobrada para perseguição
@@ -109,7 +109,6 @@ public class Ratao extends Inimigo {
         atualizarAnimacao(deltaTime);
 
         if (getEstado() == EstadoEntidade.MORTO) {
-
             return;
         }
 

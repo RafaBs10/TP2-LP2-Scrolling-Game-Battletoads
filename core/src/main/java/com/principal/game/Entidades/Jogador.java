@@ -23,7 +23,7 @@ public class Jogador extends EntidadeAnimada {
 
     private boolean olhandoParaEsquerda;
     private Rectangle hitboxAtaque;
-private static final float ALCANCE_ATAQUE = 60f;
+private static final float ALCANCE_ATAQUE = 0.5f;
 
 
 
@@ -61,7 +61,7 @@ public void restaurarVida(int quantidade) {
                                                                                                        // acabou pra
                                                                                                        // aplicar o dano
             if (inimigoAlvoDoAtaque != null) {
-                inimigoAlvoDoAtaque.levarDano(40);
+
 
                 // se o inimigo morreu com esse golpe, soma os pontos dele
                 if (inimigoAlvoDoAtaque.getEstado() == EstadoEntidade.MORTO) {
@@ -265,7 +265,7 @@ public void restaurarVida(int quantidade) {
 
     public void pular() {
         if (estaNoChao == true) {
-            velocidadeVertical = 500f;
+            velocidadeVertical = 600f;
             estaNoChao = false;
             getAudios().tocarPulo();
             setEstado(EstadoEntidade.PULANDO);

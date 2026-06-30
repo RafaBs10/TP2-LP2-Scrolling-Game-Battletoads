@@ -47,10 +47,20 @@ public class GerenciadorFases {
                 jogador.setPosicaoY(128);
             }
 
-        } else if (faseAtual == 2) {
-            faseDois.atualizar(deltaTime);
+        if (faseUm.deveIrParaFaseDois()) {
+            faseAtual = 2;
+
+            jogador.setPosicaoX(faseDois.getPlayerSpawnX());
+            jogador.setPosicaoY(faseDois.getPlayerSpawnY());
+
+            jogador.atualizarHitbox();
+            jogador.aoTocarChao();
         }
+
+    } else if (faseAtual == 2) {
+        faseDois.atualizar(deltaTime);
     }
+}
 
     public void desenhar(SpriteBatch batch) {
         if (faseAtual == 1) {

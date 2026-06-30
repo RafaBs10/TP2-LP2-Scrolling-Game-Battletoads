@@ -11,12 +11,14 @@ public abstract class Inimigo extends EntidadeAnimada {
     private static final float GRAVIDADE = 500f;
 
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
-            int pontosPorDerrota) {
+            int pontosPorDerrota, GerenciadorAudio audio) {
         super(posicaoX, posicaoY, altura, largura, textura);
         this.vida = vida;
         this.pontosPorDerrota = pontosPorDerrota;
         this.limiteEsquerda = posicaoX - 200f;
         this.limiteDireita = posicaoX + 200f;
+        setAudios(audio);
+
     }
 
     public float getLimiteEsquerda() {

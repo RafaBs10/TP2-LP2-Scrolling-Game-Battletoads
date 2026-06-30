@@ -1,13 +1,7 @@
 package com.principal.game.visual;
 
 import com.badlogic.gdx.Gdx;
-<<<<<<< HEAD
-//import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-//import com.badlogic.gdx.graphics.Pixmap;
-=======
-import com.badlogic.gdx.graphics.OrthographicCamera;
->>>>>>> b6c09e8ce92232be64a5391c07483bcf57eab580
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;

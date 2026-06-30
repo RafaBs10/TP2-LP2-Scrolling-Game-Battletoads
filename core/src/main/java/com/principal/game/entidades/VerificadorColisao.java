@@ -36,7 +36,7 @@ public class VerificadorColisao {
 
 
 
-    
+
     while (iterador.hasNext()) {
         Entidade entidadeAtual = iterador.next();
 
@@ -100,20 +100,22 @@ public class VerificadorColisao {
     }
 
     private boolean tileEhSolido(int idTile) {
-        if (idTile >= 9 && idTile <= 16) {
-            return true;
+    if (idTile == 1) {
+        return true;
 
-        } else if (idTile == 18 || idTile == 19 || idTile == 20) {
-            return true;
+    } else if (idTile == 14) {
+        return true;
 
-        } else if (idTile == 43 || idTile == 45) {
-            return true;
+    } else if (idTile == 28) {
+        return true;
 
-        } else {
-            return false;
-        }
+    } else if (idTile == 34 || idTile == 35 || idTile == 36) {
+        return true;
+
+    } else {
+        return false;
     }
-
+}
     private Rectangle criarRetanguloDoTile(int x, int y) {
         return new Rectangle(
                 x * TAMANHO_TILE,
