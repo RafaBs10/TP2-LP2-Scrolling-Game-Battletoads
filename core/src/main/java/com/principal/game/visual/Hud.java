@@ -1,9 +1,7 @@
 package com.principal.game.visual;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -22,7 +20,7 @@ public class Hud {
         carimbahud = new BitmapFont();
         this.player = player;
 
-       barraPreta = new Texture(Gdx.files.internal("barra.png"));
+        barraPreta = new Texture(Gdx.files.internal("barra.png"));
     }
 
     public void desenhar(SpriteBatch batch) {
@@ -32,7 +30,7 @@ public class Hud {
 
         carimbahud.draw(batch, String.format("%06d", player.getPontuacao()), 20, 472);
 
-     int coracoes = player.getVida() / 20;
+        int coracoes = player.getVida() / 20;
         String hud = "";
         for (int i = 0; i < 5; i++) {
             if (i < coracoes) {
