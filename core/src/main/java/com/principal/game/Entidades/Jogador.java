@@ -24,6 +24,7 @@ public class Jogador extends EntidadeAnimada {
     private boolean olhandoParaEsquerda;
     private Rectangle hitboxAtaque;
 private static final float ALCANCE_ATAQUE = 0.5f;
+private GerenciadorAudio audio;
 
 
 
@@ -378,6 +379,7 @@ public void aplicarDanoNoInimigo(Inimigo inimigo) {
         this.gerenciadorDePontos = new GerenciadorDePontos();
         this.estaNoChao = true;
         this.hitboxAtaque = new Rectangle();
+
         carregarAnimacoes();
 
     }
