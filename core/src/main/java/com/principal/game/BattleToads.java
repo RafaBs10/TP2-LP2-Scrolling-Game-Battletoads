@@ -160,6 +160,7 @@ public class BattleToads extends ApplicationAdapter {
 
     public void reiniciarJogo() {
         jogador = new Jogador(0, 150, 50, 80);
+        jogador.setAudios(audio);
         gerenciadorInimigos.trocarJogador(jogador);
         gerenciadorInimigos.spawnFase(1);
         hud = new Hud(jogador);
@@ -189,5 +190,7 @@ public class BattleToads extends ApplicationAdapter {
         telaover.dispose();
         telavitoria.dispose();
         gerenciadorFases.dispose();
+        gerenciadorInimigos.dispose();
+        audio.dispose();
     }
 }

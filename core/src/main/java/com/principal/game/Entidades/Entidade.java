@@ -12,7 +12,7 @@ public abstract class Entidade {
     private float largura;
     private Rectangle hitbox;
     private TextureRegion textura;
-    private GerenciadorAudio audios = new GerenciadorAudio();
+    private GerenciadorAudio audios;
 
     public Entidade(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura) {
         this.posicaoX = posicaoX;
@@ -100,5 +100,12 @@ public abstract class Entidade {
     public void setAudios(GerenciadorAudio audios) {
         this.audios = audios;
     }
+
+    public void dispose() {
+    if (textura != null && textura.getTexture() != null) {
+        textura.getTexture().dispose();
+        textura = null;
+    }
+}
 
 }
