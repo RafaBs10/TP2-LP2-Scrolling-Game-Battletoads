@@ -49,7 +49,7 @@ public void restaurarVida(int quantidade) {
     private Inimigo inimigoAlvoDoAtaque;
     private boolean danoJaAplicado;
     private static final float VELOCIDADEANDANDO = 500f;
-    private static final float VELOCIDADEENQUANTODESCE = 500f;
+    private static final float VELOCIDADEENQUANTODESCE = 750f;
 
     @Override
     public void atualizar(float deltaTime) {
@@ -266,7 +266,7 @@ public void restaurarVida(int quantidade) {
 
     public void pular() {
         if (estaNoChao == true) {
-            velocidadeVertical = 600f;
+            velocidadeVertical = 720f;
             estaNoChao = false;
             getAudios().tocarPulo();
             setEstado(EstadoEntidade.PULANDO);

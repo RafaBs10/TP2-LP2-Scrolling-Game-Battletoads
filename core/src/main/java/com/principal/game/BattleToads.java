@@ -55,7 +55,7 @@ public class BattleToads extends ApplicationAdapter {
         telaover = new TelaGameOver();
         telavitoria = new TelaVitoria();
 
-        jogador = new Jogador(0, 150, 50, 80);
+        jogador = new Jogador(0, 150, 70, 80);
         jogador.setAudios(audio);
         gerenciadorInimigos = new GerenciadorInimigos(jogador);
 
@@ -159,7 +159,7 @@ public class BattleToads extends ApplicationAdapter {
     }
 
     public void reiniciarJogo() {
-        jogador = new Jogador(0, 150, 50, 80);
+        jogador = new Jogador(0, 150, 70, 80);
         jogador.setAudios(audio);
         gerenciadorInimigos.trocarJogador(jogador);
         gerenciadorInimigos.spawnFase(1);
