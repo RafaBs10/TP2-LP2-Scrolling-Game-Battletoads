@@ -272,6 +272,7 @@ public class Porcao extends Inimigo {
 
     @Override
     public void atualizar(float deltaTime) {
+        aplicarGravidade(deltaTime); // adiciona essa linha
         atualizarAnimacao(deltaTime);
 
         if (getEstado() == EstadoEntidade.MORTO)

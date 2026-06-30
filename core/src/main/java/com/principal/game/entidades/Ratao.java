@@ -99,6 +99,8 @@ public class Ratao extends Inimigo {
 
     @Override
     public void atualizar(float deltaTime) { // qual estado do rato
+        aplicarGravidade(deltaTime); // adiciona essa linha
+        atualizarAnimacao(deltaTime);
 
         if (tempoAteProximoAtaque > 0) {
             tempoAteProximoAtaque -= deltaTime;
