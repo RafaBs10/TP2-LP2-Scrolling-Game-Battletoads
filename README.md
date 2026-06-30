@@ -69,7 +69,7 @@ Ao alcançar o final da Fase 1, uma tela de transição aparece. Pressione **ENT
 
 ## Relatório Técnico
 
-📄 [Clique aqui para abrir o relatório completo em PDF](Relatorio _TP2.pdf)
+📄 [Clique aqui para abrir o relatório completo em PDF](Relatorio%20_TP2.pdf)
 
 O relatório contém as estratégias de implementação, diagrama de classes, descrição da arquitetura, decisões de design e conclusões do projeto, em conformidade com as normas da ABNT.
 
