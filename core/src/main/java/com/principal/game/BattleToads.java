@@ -65,7 +65,7 @@ public class BattleToads extends ApplicationAdapter {
     @Override
     public void render() {
         ScreenUtils.clear(18 / 255f, 20 / 255f, 35 / 255f, 1f);
-
+        System.out.println("Jogador Y fase 1: " + jogador.getPosicaoY());
         if (naTelaDeMenu) {
             batch.begin();
             menu.desenhar(batch);
@@ -108,7 +108,6 @@ public class BattleToads extends ApplicationAdapter {
             gerenciadorColisao.verificarColisaoComMapa(jogador, camadaTiles);
             gerenciadorInimigos.verificarColisaoComMapa(gerenciadorColisao, camadaTiles);
             gerenciadorInimigos.montarListaParaColisao(entidades);
-
 
             gerenciadorColisao.verificarColisoesEntreTodos(entidades);
             gerenciadorColisao.verificarAtaqueDoJogador(jogador, entidades);
