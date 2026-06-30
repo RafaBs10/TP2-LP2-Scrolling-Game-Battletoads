@@ -14,24 +14,48 @@ public class MenuPrincipal {
     Texture imagemfundo;
     BitmapFont carimbamenu;
 
-    // contrustor do menu
+    private float tempoPiscar = 0f;
+    private boolean textoVisivel = true;
+
+    // construtor do menu
     public MenuPrincipal() {
 
         cameramenu = new OrthographicCamera();
         cameramenu.setToOrtho(false, 800, 480);
+
         carimbamenu = new BitmapFont();
-        imagemfundo = new Texture("telas/battletoadsfundomenu.png");
+        carimbamenu.getData().setScale(2f);
+        carimbamenu.setColor(Color.GREEN);
+
+        imagemfundo = new Texture("telas/menu_final.png");
 
     }
 
     // desenhador das coisas do menu
     public void desenhar(SpriteBatch batch) {
 
+        // atualiza o piscar
+        tempoPiscar += Gdx.graphics.getDeltaTime();
+        if (tempoPiscar >= 0.5f) {
+            textoVisivel = !textoVisivel;
+            tempoPiscar = 0f;
+        }
+
         batch.setProjectionMatrix(cameramenu.combined);
 
+        // desenha o fundo
         batch.draw(imagemfundo, 0, 0, 800, 480);
-        carimbamenu.draw(batch, "APERTE ESPACO PARA JOGAR ", 290, 150);
-        carimbamenu.setColor(Color.GREEN);
+
+        // desenha o texto piscante
+        if (textoVisivel) {
+            // sombra escura atras 
+            carimbamenu.setColor(0f, 0.25f, 0f, 1f);
+            carimbamenu.draw(batch, "APERTE ESPACO PARA JOGAR", 182, 353);
+
+            // texto verde neon
+            carimbamenu.setColor(Color.GREEN);
+            carimbamenu.draw(batch, "APERTE ESPACO PARA JOGAR", 180, 355);
+        }
 
     }
 
@@ -42,6 +66,7 @@ public class MenuPrincipal {
             return true;
         }
         return false;
+
     }
 
     // tira a galera toda do menu
@@ -49,5 +74,6 @@ public class MenuPrincipal {
 
         carimbamenu.dispose();
         imagemfundo.dispose();
+
     }
 }

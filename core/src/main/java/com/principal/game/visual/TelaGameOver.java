@@ -14,12 +14,18 @@ public class TelaGameOver {
     Texture imagemover;
     BitmapFont carimbaover;
 
-    // contrustor do gameover
+    private float tempoPiscar = 0f;
+    private boolean textoVisivel = true;
+
+    // construtor do gameover
     public TelaGameOver() {
 
         cameraover = new OrthographicCamera();
         cameraover.setToOrtho(false, 800, 480);
+
         carimbaover = new BitmapFont();
+        carimbaover.getData().setScale(2f);
+
         imagemover = new Texture("telas/battletoadsfundogameover.png");
 
     }
@@ -27,12 +33,27 @@ public class TelaGameOver {
     // desenhador das coisas do gameover
     public void desenhar(SpriteBatch batch) {
 
+        // atualiza o piscar
+        tempoPiscar += Gdx.graphics.getDeltaTime();
+        if (tempoPiscar >= 0.5f) {
+            textoVisivel = !textoVisivel;
+            tempoPiscar = 0f;
+        }
+
         batch.setProjectionMatrix(cameraover.combined);
 
         batch.draw(imagemover, 0, 0, 800, 480);
 
-        carimbaover.draw(batch, "APERTE ENTER PARA TENTAR NOVAMENTE", 250, 150);
-        carimbaover.setColor(Color.RED);
+        if (textoVisivel) {
+
+            // sombra preta atras para destacar no fundo vermelho
+            carimbaover.setColor(0f, 0f, 0f, 1f);
+            carimbaover.draw(batch, "APERTE ENTER PARA TENTAR NOVAMENTE", 102, 280);
+
+            // texto amarelo brilhante 
+            carimbaover.setColor(Color.YELLOW);
+            carimbaover.draw(batch, "APERTE ENTER PARA TENTAR NOVAMENTE", 100, 276);
+        }
 
     }
 
@@ -43,12 +64,14 @@ public class TelaGameOver {
             return true;
         }
         return false;
+
     }
 
-    // tira a galera toda do menu
+    // tira a galera toda do gameover
     public void dispose() {
 
         carimbaover.dispose();
         imagemover.dispose();
+
     }
 }
