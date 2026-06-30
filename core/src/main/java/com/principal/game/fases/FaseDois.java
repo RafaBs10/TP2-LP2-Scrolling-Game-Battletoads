@@ -17,8 +17,8 @@ public class FaseDois extends Fase {
     private TiledMapTileLayer camadaTiles;
     private OrthogonalTiledMapRenderer mapaRenderer;
 
-    private static final float LARGURA_MAPA = 70 * 64f;
-    private static final float ALTURA_MAPA = 15 * 64f;
+    private float LARGURA_MAPA = 70 * 64f;
+    private float ALTURA_MAPA = 15 * 64f;
 
     private Jogador jogador;
 
@@ -47,7 +47,7 @@ public class FaseDois extends Fase {
             return;
         }
 
-        // Coloque aqui a regra para derrotar o boss.
+        // rafael borges favor completar o boss aqui
     }
 
     public void bossDerrotado() {
