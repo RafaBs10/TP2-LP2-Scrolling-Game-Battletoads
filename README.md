@@ -1,33 +1,79 @@
-# BattleToadsScrollingGame
+# Battletoads - TP2 LP2 Scrolling Game
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+Jogo 2D estilo scrolling desenvolvido em Java com LibGDX, baseado no clássico Battletoads, como Trabalho Prático 2 da disciplina de LP2 (3º ano do Técnico em Informática Integrado - CEFET-MG Campus Contagem).
 
-This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
+**Grupo:** Luan Henrique Neves Miranda, Rafael Borges Silva, Miguel Silva Rodrigues
 
-## Platforms
+## Como rodar o jogo
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+### Pré-requisitos
+- Java 21 ou superior instalado
+- Gradle (ou usar o Gradle Wrapper já incluso no projeto)
 
-## Gradle
+### Passo a passo
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+1. Clone o repositório:
+```bash
+git clone https://github.com/RafaBs10/TP2-LP2-Scrolling-Game-Battletoads.git
+cd TP2-LP2-Scrolling-Game-Battletoads
+```
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+2. Execute o jogo pelo Gradle Wrapper:
+```bash
+./gradlew lwjgl3:run
+```
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+No Windows (PowerShell):
+```powershell
+.\gradlew lwjgl3:run
+```
+
+3. Aguarde a janela do jogo abrir. Pronto, é só jogar!
+
+## Como jogar
+
+### Controles
+
+| Tecla | Ação |
+|-------|------|
+| **A** | Mover para a esquerda |
+| **D** | Mover para a direita |
+| **ESPAÇO** | Pular |
+| **J** | Atacar (soco) |
+| **ENTER** | Avançar para a próxima fase (na tela de transição) |
+| **ESC** | Voltar ao menu (na tela de transição) |
+
+### Objetivo
+
+Você controla um sapo lutador (estilo Battletoads) que precisa atravessar duas fases derrotando inimigos pelo caminho.
+
+- **Fase 1:** Enfrente 8 ratos (Hedgear) espalhados pelo cenário enquanto avança até o final do mapa.
+- **Fase 2:** Enfrente mais 5 ratos e, no final, derrote o boss Porcão para vencer o jogo.
+
+### Sistema de combate
+
+- Ataque com **J** para acertar inimigos próximos.
+- Inimigos derrotados concedem pontos e podem deixar itens cair pelo chão.
+
+### Itens
+
+Ao derrotar um inimigo, existe uma chance de surgir um item no local:
+
+- 🟡 **Moeda** — concede pontos extras.
+- ❤️ **Coração** — restaura vida do jogador.
+- 🗡️ **Katana** — concede um escudo: absorve os próximos 2 ataques recebidos sem perder vida.
+
+### Progressão de fases
+
+Ao alcançar o final da Fase 1, uma tela de transição aparece. Pressione **ENTER** para seguir para a Fase 2 ou **ESC** para retornar ao menu principal. Ao derrotar o boss da Fase 2, a tela de vitória é exibida.
+
+## Relatório Técnico
+
+📄 [Clique aqui para abrir o relatório completo em PDF](Relatorio _TP2.pdf)
+
+O relatório contém as estratégias de implementação, diagrama de classes, descrição da arquitetura, decisões de design e conclusões do projeto, em conformidade com as normas da ABNT.
+
+---
+
+**Disciplina:** LP2 - 2º Trabalho Prático
+**Professor:** Alisson Rodrigo dos Santos
