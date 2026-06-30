@@ -10,7 +10,7 @@ public class Ratao extends Inimigo {
     private float velocidadeX;
     private float velocidadePerseguicao;
     private Entidade alvo;
-    private static final float RAIO_PERCEPCAO = 80f; // Se tiver mt roubado com a IA achando inimigo rapido, muda esse
+    private static final float RAIO_PERCEPCAO = 85f; // Se tiver mt roubado com a IA achando inimigo rapido, muda esse
                                                      // valo ai
 
     private boolean olhandoEsquerda = false;

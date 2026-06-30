@@ -11,8 +11,11 @@ public class Porcao extends Inimigo {
     private Entidade alvo;
     private static final float RAIO_PERCEPCAO = 250f;
     private boolean olhandoEsquerda = false;
+    private static final float TEMPO_ENTRE_ATAQUES = 0.5f;
+    private float tempoAteProximoAtaque;
 
-    public Porcao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, GerenciadorAudio audio) {
+    public Porcao(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura,
+            GerenciadorAudio audio) {
         super(posicaoX, posicaoY, altura, largura, textura, 5, 150, audio); // 5 de vida, 150 pontos
         setEstado(EstadoEntidade.PATRULHANDOMAPA);
         this.velocidadeX = 120f;
@@ -272,14 +275,19 @@ public class Porcao extends Inimigo {
 
     @Override
     public void atualizar(float deltaTime) {
-        aplicarGravidade(deltaTime); // adiciona essa linha
+        aplicarGravidade(deltaTime);
         atualizarAnimacao(deltaTime);
 
-        if (getEstado() == EstadoEntidade.MORTO)
-            return;
-        if (getEstado() == EstadoEntidade.LEVANDO_DANO && !animacaoLevandoDanoTerminou())
-            return;
+        if (tempoAteProximoAtaque > 0) {
+            tempoAteProximoAtaque -= deltaTime;
+        }
 
+        if (getEstado() == EstadoEntidade.MORTO) {
+            return;
+        }
+        if (getEstado() == EstadoEntidade.LEVANDO_DANO && !animacaoLevandoDanoTerminou()) {
+            return;
+        }
         // Lógica de Fúria do Boss: se a vida chegar a 2, a velocidade dobra
         if (getVida() <= 2) {
             velocidadeX = (velocidadeX > 0) ? 240f : -240f;
@@ -338,7 +346,17 @@ public class Porcao extends Inimigo {
     public void aoColidir(Entidade outraEntidade) {
         if (outraEntidade instanceof Jogador) {
             Jogador jogadorAtingido = (Jogador) outraEntidade;
-            jogadorAtingido.levarDano(2); // Boss causa 2 de dano
+
+            // Se o jogador estiver batendo, o boss não dá dano de contato
+            if (jogadorAtingido.getEstado() == EstadoEntidade.ATACANDO) {
+                return;
+            }
+
+            // Só dá os 2 de dano se o cooldown do boss estiver zerado
+            if (tempoAteProximoAtaque <= 0) {
+                jogadorAtingido.levarDano(2);
+                tempoAteProximoAtaque = TEMPO_ENTRE_ATAQUES; // Reseta o cronômetro
+            }
         }
     }
 }

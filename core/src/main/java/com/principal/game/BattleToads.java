@@ -65,7 +65,6 @@ public class BattleToads extends ApplicationAdapter {
     @Override
     public void render() {
         ScreenUtils.clear(18 / 255f, 20 / 255f, 35 / 255f, 1f);
-        System.out.println("Jogador Y fase 1: " + jogador.getPosicaoY());
         if (naTelaDeMenu) {
             batch.begin();
             menu.desenhar(batch);
