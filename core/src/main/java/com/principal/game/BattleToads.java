@@ -56,6 +56,7 @@ public class BattleToads extends ApplicationAdapter {
         telavitoria = new TelaVitoria();
 
         jogador = new Jogador(0, 150, 50, 80);
+        jogador.setAudios(audio);
         gerenciadorInimigos = new GerenciadorInimigos(jogador);
 
         reiniciarJogo();

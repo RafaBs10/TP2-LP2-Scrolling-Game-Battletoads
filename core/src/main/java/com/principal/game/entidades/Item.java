@@ -25,7 +25,7 @@ public class Item extends Entidade {
         } else if (this.tipo == TIPO_KATANA) {
             setTextura(new TextureRegion(new Texture("item/katana.png")));
         } else if (this.tipo == TIPO_VIDA) {
-            setTextura(new TextureRegion(new Texture("item/coracao.png")));
+            setTextura(new TextureRegion(new Texture("item/coração.png")));
         }
     }
 

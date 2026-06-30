@@ -6,14 +6,18 @@ import com.badlogic.gdx.audio.Sound;
 
 public class GerenciadorAudio {
 
-    private static Music musicaFundo;
+    private Music musicaFundo;
 
-    private static Sound somSoco;
-    private static Sound somPulo;
-    private static Sound somDano;
-    private static Sound somInimigoMorreu;
+    private Sound somSoco;
+    private Sound somPulo;
+    private Sound somDano;
+    private Sound somInimigoMorreu;
 
-    public static void carregar() {
+    public GerenciadorAudio() {
+        carregar();
+    }
+
+    public void carregar() {
         musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("sons/musicaFundo.mp3"));
         musicaFundo.setLooping(true);
         musicaFundo.setVolume(0.4f);
@@ -24,47 +28,43 @@ public class GerenciadorAudio {
         somInimigoMorreu = Gdx.audio.newSound(Gdx.files.internal("sons/inimigoMorrendo.mp3"));
     }
 
-    public GerenciadorAudio(){
-        carregar();
-    }
-
-    public static void tocarMusicaFundo() {
+    public void tocarMusicaFundo() {
         if (musicaFundo != null && !musicaFundo.isPlaying()) {
             musicaFundo.play();
         }
     }
 
-    public static void pararMusicaFundo() {
+    public void pararMusicaFundo() {
         if (musicaFundo != null) {
             musicaFundo.stop();
         }
     }
 
-    public static void tocarSoco() {
+    public void tocarSoco() {
         if (somSoco != null) {
             somSoco.play(0.8f);
         }
     }
 
-    public static void tocarPulo() {
+    public void tocarPulo() {
         if (somPulo != null) {
             somPulo.play(0.8f);
         }
     }
 
-    public static void tocarDano() {
+    public void tocarDano() {
         if (somDano != null) {
             somDano.play(0.8f);
         }
     }
 
-    public static void tocarInimigoMorreu() {
+    public void tocarInimigoMorreu() {
         if (somInimigoMorreu != null) {
             somInimigoMorreu.play(0.8f);
         }
     }
 
-    public static void dispose() {
+    public void dispose() {
         if (musicaFundo != null) {
             musicaFundo.dispose();
         }

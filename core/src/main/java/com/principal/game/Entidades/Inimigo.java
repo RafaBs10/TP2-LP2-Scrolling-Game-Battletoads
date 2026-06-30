@@ -7,7 +7,8 @@ public abstract class Inimigo extends EntidadeAnimada {
     private int pontosPorDerrota;
     private float limiteEsquerda;
     private float limiteDireita;
-
+    private float velocidadeVertical = 0f;
+    private static final float GRAVIDADE = 500f;
 
     public Inimigo(float posicaoX, float posicaoY, float altura, float largura, TextureRegion textura, int vida,
             int pontosPorDerrota) {
@@ -42,5 +43,22 @@ public abstract class Inimigo extends EntidadeAnimada {
 
     public int getPontosPorDerrota() {
         return pontosPorDerrota;
+    }
+
+    public void aplicarGravidade(float deltaTime) {
+        velocidadeVertical -= GRAVIDADE * deltaTime;
+        setPosicaoY(getPosicaoY() + velocidadeVertical * deltaTime);
+    }
+
+    @Override
+    public void aoTocarChao() {
+        velocidadeVertical = 0;
+    }
+
+    @Override
+    public void aoBaterNoTeto() {
+        if (velocidadeVertical > 0) {
+            velocidadeVertical = 0;
+        }
     }
 }
